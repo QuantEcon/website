@@ -1,0 +1,13 @@
+# Activity data: see "News and Activity" in README.md for the schema.
+# Written by the Activity feed for 2026-11-29.
+
+- date: 2026-11-29
+  type: lectures
+  project: Intermediate Quantitative Economics with Python
+  url: https://python.quantecon.org/
+  summary: Added two new lectures, Rational Inattention and Endogenous Information and An Inattentive Permanent Income Consumer, and a new lecture on matching a Ramsey model to a descriptive model, plus revised eight existing lectures.
+  changes:
+  - title: '[rational_inattention] Rational inattention, and an inattentive permanent income consumer'
+    url: https://github.com/QuantEcon/lecture-python.myst/pull/1153
+  - title: '[ramsey_projection] Matching a Ramsey model to a descriptive model'
+    url: https://github.com/QuantEcon/lecture-python.myst/pull/1151
