@@ -1,0 +1,21 @@
+# Activity data: see "News and Activity" in README.md for the schema.
+# Written by the Activity feed for 2026-12-04.
+
+- date: 2026-12-04
+  type: lectures
+  project: Dynamic Programming with Python
+  url: https://quantecon.github.io/lecture-dp/
+  summary: 'Fixed a broken equation reference in Eliminating Cross Products, updated Job Search IX: Search with Q-Learning to use a seeded generator, and corrected links and keyword arguments in four other lectures.'
+  changes:
+  - title: 'Smoothing, smoothing_tax: take advanced''s copies, linking perm_income_cons with {doc}'
+    url: https://github.com/QuantEcon/lecture-dp/pull/84
+  - title: 'Mccall_q: match intermediate''s copy, apart from the title''s number'
+    url: https://github.com/QuantEcon/lecture-dp/pull/83
+  - title: Point discrete_dp's optimal growth links at os_stochastic
+    url: https://github.com/QuantEcon/lecture-dp/pull/79
+  - title: Repair the eq:Kalman102 reference in cross_product_trick
+    url: https://github.com/QuantEcon/lecture-dp/pull/80
+  - title: 'Chang_credible: pass scatter''s size, colour and marker by keyword'
+    url: https://github.com/QuantEcon/lecture-dp/pull/76
+  - title: 'Mccall_q: draw from a seeded Generator, as intermediate''s copy does'
+    url: https://github.com/QuantEcon/lecture-dp/pull/78
