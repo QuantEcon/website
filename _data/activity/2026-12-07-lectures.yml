@@ -1,0 +1,55 @@
+# Activity data: see "News and Activity" in README.md for the schema.
+# Written by the Activity feed for 2026-12-07.
+
+- date: 2026-12-07
+  type: lectures
+  project: A First Course in Quantitative Economics with Python
+  url: https://intro.quantecon.org/
+  summary: 'Fixed internal links and label conflicts in Markov Chains: Irreducibility and Ergodicity, LLN and CLT, and Fitting Distributions to Data, and updated `pandas` deprecation warnings in two lectures.'
+  changes:
+  - title: 'Short_path: put the red path and J(v) figures in the files the lecture uses'
+    url: https://github.com/QuantEcon/lecture-python-intro/pull/885
+  - title: 'Markov_chains_II: link the cross-sectional example to markov_chains_I''s own label'
+    url: https://github.com/QuantEcon/lecture-python-intro/pull/883
+  - title: 'Lln_clt_intro: rename the label lln_mr to lln_mr_intro, so links to intermediate''s lln_mr have one target'
+    url: https://github.com/QuantEcon/lecture-python-intro/pull/882
+  - title: 'Inflation_history, fitting_distributions: state what pandas now warns about'
+    url: https://github.com/QuantEcon/lecture-python-intro/pull/876
+- date: 2026-12-07
+  type: lectures
+  project: Advanced Quantitative Economics with Python
+  url: https://python-advanced.quantecon.org/
+  summary: Fixed internal links in three permanent income lectures and updated deprecated or incorrect plotting arguments in four other lectures.
+  changes:
+  - title: Link the permanent income lectures with {doc}, taking their current titles
+    url: https://github.com/QuantEcon/lecture-python-advanced.myst/pull/427
+  - title: Point discrete_dp's optimal growth links at os_stochastic
+    url: https://github.com/QuantEcon/lecture-python-advanced.myst/pull/422
+  - title: 'Kaleido lectures: drop to_image''s deprecated engine argument'
+    url: https://github.com/QuantEcon/lecture-python-advanced.myst/pull/421
+  - title: 'Chang_credible: pass scatter''s size, colour and marker by keyword'
+    url: https://github.com/QuantEcon/lecture-python-advanced.myst/pull/419
+- date: 2026-12-07
+  type: lectures
+  project: Intermediate Quantitative Economics with Python
+  url: https://python.quantecon.org/
+  summary: Updated the Using Newton's Method to Solve Economic Models lecture.
+  changes:
+  - title: '[newton_method] Some updates'
+    url: https://github.com/QuantEcon/lecture-python.myst/pull/1073
+- date: 2026-12-07
+  type: lectures
+  project: Python Programming for Economics and Finance
+  url: https://python-programming.quantecon.org/
+  summary: 'Fixed prose typos in Functions, OOP I: Objects and Methods, and OOP II: Building Classes, corrected exercise typos, updated Names and Namespaces to use `builtins` and `%run`, and patched NumPy and Polars.'
+  changes:
+  - title: Fix prose typos in functions and OOP lectures
+    url: https://github.com/QuantEcon/lecture-python-programming/pull/637
+  - title: '[names] Use `builtins` and `%run`, as Python 3 and the code cells do'
+    url: https://github.com/QuantEcon/lecture-python-programming/pull/654
+  - title: Correct two typos in exercise text (functions, python_by_example)
+    url: https://github.com/QuantEcon/lecture-python-programming/pull/638
+  - title: '[numpy] Remove the duplicated {index} directive under Matrix Multiplication'
+    url: https://github.com/QuantEcon/lecture-python-programming/pull/632
+  - title: '[polars] Fetch the FRED CSV with requests before parsing it'
+    url: https://github.com/QuantEcon/lecture-python-programming/pull/647
