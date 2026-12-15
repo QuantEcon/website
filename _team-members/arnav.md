@@ -5,4 +5,4 @@ image: /assets/img/team/arnav.jpg
 link: http://arnavsood.com/
 role: "Previous Developers"
 ---
-Arnav Sood is a Predoctoral Fellow at the Vancouver School of Economics (UBC), working with Jesse Perla.
+Arnav Sood was a lead developer at QuantEcon, where he created packages such as Expectations.jl and InstantiateFromURL.jl. He is now a PhD student in economics at Carnegie Mellon University.

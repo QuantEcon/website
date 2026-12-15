@@ -3,6 +3,6 @@ name: Natasha Watkins
 last_name: Watkins
 image: /assets/img/team/natasha.jpg
 link: https://github.com/natashawatkins
-role: "QuantEcon Early Career Researchers"
+role: "Previous Developers"
 ---
-Natasha Watkins is working at Amazon on the forecasting team.
+Natasha Watkins was a QuantEcon pre-doctoral fellow from 2017 to 2019, contributing lectures and helping run workshops in Australia, New Zealand, Europe, China and the US.
