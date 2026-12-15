@@ -1,8 +1,11 @@
-{% if page.title %}
+{% if page.layout == "home" %}
+{% assign page_title = site.title | append: " &ndash; Open source tools for computational economics" %}
+{% elsif page.title %}
 {% assign page_title = page.title | append: " &ndash; " | append: site.title %}
 {% else %}
 {% assign page_title = site.title %}
 {% endif %}
+{% assign page_description = page.description | default: page.excerpt | strip_html | normalize_whitespace | truncate: 160 | default: site.description | escape %}
 <!DOCTYPE html>
 <html lang="en">
 
@@ -23,20 +26,21 @@
 
   <meta charset="utf-8">
   <title>{{ page_title }}</title>
-  <meta name="description" content="{{ site.description }}">
+  <meta name="description" content="{{ page_description }}">
   <meta name="author" content="QuantEcon">
-  <meta name="keywords" content="{{ site.keywords }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="alternate" type="application/rss+xml" title="QuantEcon News" href="{{ '/feed.xml' | absolute_url }}">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:site" content="@quantecon">
   <meta name="twitter:title" content="{{ page_title }}">
-  <meta name="twitter:description" content="{{ site.description }}">
+  <meta name="twitter:description" content="{{ page_description }}">
   <meta name="twitter:creator" content="@quantecon">
   <meta name="twitter:image" content="https://assets.quantecon.org/img/qe-twitter-logo.png">
   <meta property="og:title" content="{{ page_title }}" />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content="{% if page.collection == 'posts' %}article{% else %}website{% endif %}" />
   <meta property="og:url" content="{{site.url}}{{page.url}}" />
   <meta property="og:image" content="https://assets.quantecon.org/img/qe-og-logo.png" />
-  <meta property="og:description" content="{{ site.description }}" />
+  <meta property="og:description" content="{{ page_description }}" />
   <meta property="og:site_name" content="QuantEcon" />
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -93,10 +97,10 @@
             </li>
             <li class="dropdown{% if page.permalink=='/about/' or page.permalink=='/team/' or page.permalink=='/sponsors/' %} active{% endif %}"><button type="button" class="dropdown-toggle"><span>About</span><i class="bi bi-chevron-down"></i></button>
               <ul>
-                <li><a href="/about">About QuantEcon</a></li>
-                <li><a href="/team">Team</a></li>
-                <li><a href="/sponsors">Sponsors</a></li>
-                <li><a href="/analytics-dashboard">Analytics</a></li>
+                <li><a href="/about/">About QuantEcon</a></li>
+                <li><a href="/team/">Team</a></li>
+                <li><a href="/sponsors/">Sponsors</a></li>
+                <li><a href="/analytics-dashboard/">Analytics</a></li>
                 <li><a href="https://numfocus.org/donate-to-quantecon" target="_blank" rel="noopener noreferrer">Donate</a></li>
               </ul>
             </li>

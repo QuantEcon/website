@@ -2,26 +2,29 @@
 layout: null
 search: exclude
 ---
-
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
+{% comment %}
+  HTML pages only: not redirects, the 404 page, pages with sitemap: false, or
+  files such as feed.xml, main.css and redirects.json. Pages carry no lastmod,
+  since the build doesn't know when each last changed.
+{% endcomment %}
     {% for page in site.pages %}
-    {% unless page.sitemap == false %}
+    {% if page.sitemap == false or page.redirect_to or page.url == '/404' or page.url == '/404.html' %}{% continue %}{% endif %}
+    {% assign url_tail = page.url | slice: -5, 5 %}
+    {% assign url_last = page.url | slice: -1, 1 %}
+    {% unless url_last == '/' or url_tail == '.html' %}{% continue %}{% endunless %}
     <url>
         <loc>{{ page.url | absolute_url }}</loc>
-        <lastmod>{{site.time | date: '%Y-%m-%d' }}</lastmod>
-        <changefreq>daily</changefreq>
         <priority>0.5</priority>
     </url>
-    {% endunless %}
     {% endfor %}
 
     {% for post in site.posts %}
+    {% if post.sitemap == false %}{% continue %}{% endif %}
     <url>
         <loc>{{ post.url | absolute_url }}</loc>
-        <lastmod>{{site.time | date: '%Y-%m-%d' }}</lastmod>
-        <changefreq>daily</changefreq>
+        <lastmod>{{ post.date | date: '%Y-%m-%d' }}</lastmod>
         <priority>0.5</priority>
     </url>
     {% endfor %}
