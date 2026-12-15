@@ -22,7 +22,6 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor/bundle
-  - PLAN-IMPROVEMENTS.md
   - AGENTS.md
   - README.md
   - netlify.toml
