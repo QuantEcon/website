@@ -2,7 +2,7 @@
 layout: post
 title: QuantEcon workshop at Central Bank of Chile
 author: Matt McKay
-excerpt: QuantEcon delivered a workshop at the Central Bank of Chile
+excerpt: QuantEcon delivered a workshop at the Central Bank of Chile.
 tag: [workshop]
 ---
 

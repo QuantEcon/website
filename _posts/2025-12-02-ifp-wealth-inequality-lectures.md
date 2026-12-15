@@ -6,7 +6,7 @@ excerpt: Expanded income fluctuation problem lectures now include transient inco
 tag: [lectures]
 ---
 
-The [Quantitative Economics with Python](https://python.quantecon.org/) series has been expanded with significant new content on income fluctuation problems and wealth inequality.
+The [Intermediate Quantitative Economics with Python](https://python.quantecon.org/) series has been expanded with significant new content on income fluctuation problems and wealth inequality.
 
 **New Lecture Content**
 

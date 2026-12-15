@@ -6,7 +6,7 @@ excerpt: Data Science Student Project Showcase
 tag: [news]
 ---
 
-QuantEcon is showcasing the 2020 student projects taught with the QuantEcon [Data Science](datascience.quantecon.org) lecture series.
+QuantEcon is showcasing the 2020 student projects taught with the QuantEcon [Data Science](https://datascience.quantecon.org/) lecture series.
 
 The students covered
 
@@ -17,4 +17,4 @@ The students covered
 
 Many of the students had limited to no exposure to programming prior to the course. These projects are a testimony to their hard work.
 
-You can see the collection [here](https://datascience.quantecon.org/projects.html)
+You can see the collection [here](https://datascience.quantecon.org/)
