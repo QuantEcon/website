@@ -7,15 +7,17 @@ menu_item: false
 ---
 # QuantEcon RSE Joint Initiative
 
-The QuantEcon RSE Joint Initiative (QRJI) is a collaboration between the QuantEcon project and computational researchers at the Research School of Economics, Australian National University.  
+*This page is kept for the record. The initiative began in 2017 ([announcement](/2017/06/23/quantecon-rse-joint-initiative.html)), and the page describes it as it was then.*
 
-QRJI will support research and teaching in computational economics through the provision of resources and training, as well as software and computational expertise for policy making, econometric modeling and quantitative research.
+From 2017, the QuantEcon RSE Joint Initiative (QRJI) was a collaboration between the QuantEcon project and computational researchers at the Research School of Economics, Australian National University.  
 
-QuantEcon also engages talented students from RSE as research assistants, developing economics graduates with strong computational skills.
+QRJI was set up to support research and teaching in computational economics through the provision of resources and training, as well as software and computational expertise for policy making, econometric modeling and quantitative research.
 
-As with QuantEcon, all software developed by QRJI is open source. The QRJI computational labs are located in the Copland Building.
+QuantEcon also engaged talented students from RSE as research assistants, developing economics graduates with strong computational skills.
 
-## Team Members
+As with QuantEcon, all software developed by QRJI was open source. The QRJI computational labs were located in the Copland Building.
+
+## Team Members at the Time
 
 *   [Fedor Iskhakov](http://fedor.iskh.me/)
 *   [Timothy Kam](http://people.anu.edu.au/timothy.kam/)
