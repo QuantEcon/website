@@ -1,0 +1,107 @@
+name: Link check
+
+# Builds the site as deploy.yml does, checks every link in the built
+# pages with lychee, and keeps the result in one open issue titled
+# "Broken links report". Broken links don't fail the run: the issue is
+# the signal. The run fails only if lychee itself can't run.
+
+on:
+  schedule:
+    - cron: '17 3 * * 0'   # Sundays at 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: link-check
+  cancel-in-progress: false
+
+jobs:
+  link-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+          bundler-cache: true
+
+      - name: Build site
+        run: bundle exec jekyll build
+        env:
+          JEKYLL_ENV: production
+
+      - name: Restore lychee cache
+        uses: actions/cache@v4
+        with:
+          path: .lycheecache
+          key: lychee-${{ github.sha }}
+          restore-keys: lychee-
+
+      - name: Check links
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          fail: false
+          jobSummary: true
+          output: lychee/out.md
+          token: ${{ github.token }}
+          args: >-
+            --no-progress
+            --cache
+            --max-cache-age 1d
+            --root-dir ${{ github.workspace }}/_site
+            --fallback-extensions html
+            --accept '200..=299,429'
+            --timeout 30
+            --max-retries 3
+            --retry-wait-time 5
+            --max-concurrency 8
+            --exclude '^mailto:'
+            --exclude '^https?://(www\.)?(x|twitter)\.com/intent/'
+            --exclude '^https?://(www\.)?linkedin\.com/(sharing|shareArticle)'
+            --exclude 'googletagmanager\.com'
+            --exclude 'google-analytics\.com'
+            '_site/**/*.html'
+
+      - name: Open or update the report issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXIT_CODE: ${{ steps.lychee.outputs.exit_code }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Broken links report"
+          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open \
+            --search "\"$title\" in:title" --json number,title \
+            --jq "map(select(.title == \"$title\")) | .[0].number // empty")
+
+          case "$EXIT_CODE" in
+            0)
+              if [ -n "$number" ]; then
+                printf 'No broken links found on %s.\n\nRun: %s\n' "$(date -u +%Y-%m-%d)" "$RUN_URL" > body.md
+                gh issue edit "$number" --repo "$GITHUB_REPOSITORY" --body-file body.md
+                gh issue close "$number" --repo "$GITHUB_REPOSITORY"
+              fi
+              ;;
+            2)
+              {
+                printf 'The weekly link check found broken links on %s.\n\n' "$(date -u +%Y-%m-%d)"
+                printf 'Run: %s\n\n' "$RUN_URL"
+                head -c 60000 lychee/out.md
+              } > body.md
+              if [ -n "$number" ]; then
+                gh issue edit "$number" --repo "$GITHUB_REPOSITORY" --body-file body.md
+              else
+                gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file body.md
+              fi
+              ;;
+            *)
+              echo "lychee exited with code '$EXIT_CODE', so it couldn't check the links." >&2
+              exit 1
+              ;;
+          esac
