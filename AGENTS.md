@@ -16,7 +16,7 @@ It is a Jekyll 4.4 static site with a plugin of its own. GitHub Actions deploys 
 |---|---|
 | `_config.yml` | Site settings: `url`, `timezone`, `exclude`, the collections and the front-matter defaults |
 | `Gemfile` | Jekyll and its plugins; the site uses no theme. No `Gemfile.lock` is committed, so CI, the deploy and Netlify resolve the newest matching versions on every run. The gitignored `Gemfile.lock` that your first `bundle install` writes keeps your versions until you run `bundle update` |
-| `index.md` | The home page's URL and layout, and nothing else: `_layouts/home.html` has no `{{ content }}`, so a body here would never render. Edit the home page's sections in that layout |
+| `index.md` | The home page's URL and layout, nothing more. `_layouts/home.html` has no `{{ content }}`, so the body of `index.md` is never rendered: edit the home page's sections in that layout |
 | `pages/` | Every other page, in Markdown or HTML |
 | `_layouts/` | A layout for each kind of page. `default.html` wraps them all, with the header navigation, the footer and the links to CSS and JavaScript |
 | `_includes/activity/` | The parts of an Activity row: `meta.html`, `title.html` and `summary.html`, for every Activity view, and `log-row.html`, a row of the `/activity/` log |
