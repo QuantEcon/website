@@ -25,7 +25,8 @@ $stdout.set_encoding(Encoding::UTF_8)
 
 ROOT = File.expand_path("../..", __dir__)
 USAGE = "Usage: ruby .github/scripts/check-front-matter.rb".freeze
-CONTENT = "*.{md,markdown,html}".freeze
+# Jekyll reads these folders at every depth, so the check does too.
+CONTENT = "**/*.{md,markdown,html}".freeze
 # The role of a translator who is in no other section (AGENTS.md, "Content").
 TRANSLATOR_ROLE = "Translator".freeze
 # Where a Liquid template can list projects by type.
@@ -209,7 +210,8 @@ site_files("_posts/**/*").each do |path|
     errors << [path, "layout", "needs layout: post (it has #{data.key?('layout') ? data['layout'].inspect : 'none'}), or it renders without the post's heading and date"]
   end
   missing = POST_FIELDS.select { |field| blank?(data[field]) }
-  errors << [path, missing.first, "missing #{missing.join(', ')}"] unless missing.empty?
+  # One error for each field, so that KNOWN excuses a file for one of them only.
+  missing.each { |field| errors << [path, field, "missing #{field}"] }
   post_tags = data["tag"].is_a?(Array) ? data["tag"] : [data["tag"]]
   if blank?(data["tag"]) || post_tags.empty?
     errors << [path, "tag", "has no tag. Use one or more of #{tags.join(', ')} (README.md, \"News Post Tags\")"] unless tags.empty?

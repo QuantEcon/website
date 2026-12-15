@@ -212,7 +212,9 @@ class CheckFrontMatterTest < Minitest::Test
     %w[title author excerpt].each do |field|
       assert_fails({ POST => front_matter(fields.reject { |key, _| key == field }) }, POST, "missing #{field}")
     end
-    assert_fails({ POST => front_matter(fields.merge("author" => '""', "excerpt" => "")) }, POST, "missing author, excerpt")
+    out, ok = check({ POST => front_matter(fields.merge("author" => '""', "excerpt" => "")) })
+    refute ok, out
+    assert_equal ["::error::#{POST}: missing author\n", "::error::#{POST}: missing excerpt\n"], out.lines.grep(/\A::error::/)
   end
 
   def test_a_post_needs_a_tag_from_the_readme
@@ -243,6 +245,14 @@ class CheckFrontMatterTest < Minitest::Test
 
   # Front matter
 
+  def test_files_in_subfolders_are_checked
+    assert_fails({ "pages/guides/example.md" => front_matter("title" => "Example") }, "pages/guides/example.md", "has no permalink")
+    assert_fails({ "_team-members/past/dee.md" => front_matter("name" => "Dee", "role" => '"Visitor"') },
+                 "_team-members/past/dee.md", 'role "Visitor" is no section')
+    assert_fails({ "_lectures/python/intro.md" => front_matter("title" => "Intro") }, "_lectures/python/intro.md", "has no order")
+    assert_fails({ "_projects/books/b.md" => front_matter("name" => "B", "type" => "book") }, "_projects/books/b.md", "has no order")
+  end
+
   def test_a_file_without_front_matter_fails
     assert_fails({ "pages/about.html" => "<p>About</p>\n" }, "pages/about.html", "has no front matter")
   end
@@ -271,7 +281,7 @@ class CheckFrontMatterTest < Minitest::Test
                       "pages/about.html" => front_matter("title" => "About"),
                       POST => front_matter("layout" => "post", "title" => "A") })
     refute ok
-    assert_equal 4, out.lines.grep(/\A::error::/).size, out
+    assert_equal 5, out.lines.grep(/\A::error::/).size, out
     refute_includes out, "Front matter OK"
   end
 
@@ -307,6 +317,13 @@ class CheckFrontMatterTest < Minitest::Test
     assert_passes(known => front_matter("name" => "Jupyter Book", "type" => "tool"))
     # A book without an order isn't what this file is excused for.
     assert_fails({ known => front_matter("name" => "Jupyter Book", "type" => "book") }, known, "has no order")
+  end
+
+  def test_a_known_post_without_an_author_still_needs_its_other_fields
+    known = "_posts/2025-12-02-imf-workshop-2025.md"
+    fields = { "layout" => "post", "title" => "A", "excerpt" => "About.", "tag" => "[news]" }
+    assert_passes(known => front_matter(fields))
+    assert_fails({ known => front_matter(fields.reject { |key, _| key == "excerpt" }) }, known, "missing excerpt")
   end
 
   def test_a_corrected_known_file_asks_for_its_line_to_be_deleted
