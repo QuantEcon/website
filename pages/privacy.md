@@ -39,11 +39,14 @@ If you close the sponsor bar at the top of the page, your browser remembers that
 
 ## How to opt out
 
+Either of these stops Google Analytics collecting data about your visits:
+
 - Install Google's [Analytics opt-out browser add-on](https://tools.google.com/dlpage/gaoptout), which stops Google Analytics receiving data about your visits to any website.
 - Use a content blocker that blocks Google Analytics.
-- Block or delete cookies for quantecon.org in your browser's settings, so that Google can't link your visits together.
 
-The site works the same with any of these.
+Blocking or deleting cookies is not an opt-out. Your browser still sends Google Analytics the information above on every page, but Google can't link your visits together. Deleted cookies are set again on your next visit unless you block them.
+
+The site works the same whichever you choose.
 
 ## Contact
 
