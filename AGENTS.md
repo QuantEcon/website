@@ -24,7 +24,7 @@ It is a Jekyll 4.4 static site with a plugin of its own. GitHub Actions deploys 
 | `_data/activity/` | Activity entries, one YAML file per UTC day and stream |
 | `_plugins/` | `activity/rows.rb` turns the Activity entries into rows, and `activity_generator.rb` exposes them to Liquid as `site.data.activity_view`. Jekyll runs both on every build |
 | `_lectures/`, `_projects/`, `_workshops/`, `_team-members/` | Collections with no pages of their own: layouts and pages list their files |
-| `assets/` | `main.scss` (the Sass entry point, which loads `sass/_*.scss` with `@use`), `js/main.js`, `img/` and `downloads/` |
+| `assets/` | `main.scss` (the Sass entry point, which loads `sass/_*.scss` with `@use`), `js/main.js`, `img/` and `downloads/`. `lib/` and `fonts/` hold third-party files, copied unchanged: see "Vendored assets" under Gotchas |
 | `feed.xml`, `sitemap.xml` | The RSS feed and the sitemap, both hand-written Liquid templates. The jekyll-feed plugin skips `/feed.xml` because this file exists, so edit the template |
 | `.github/workflows/` | `build.yml`, the checks on every pull request, and `deploy.yml`, the GitHub Pages deploy |
 | `.github/scripts/` | The Activity data check and two test suites, with a frozen copy of the data in `fixtures/activity/` |
@@ -114,7 +114,8 @@ The navigation is in `_layouts/default.html`. Styles go in `assets/main.scss`, w
 - **Sydney time.** `timezone: Australia/Sydney` sets `TZ` for every build, CI included, so `site.time` and post dates are Sydney times. A `date:` with another UTC offset can move a post to another day, and so to another URL.
 - **Defaults.** Every file gets `layout: default` unless it sets a layout, so a post needs `layout: post`. A lecture or book without `order` sorts last (99).
 - **Analytics everywhere.** The Google Analytics tag is on every page in every environment, local builds and previews included.
-- **CDNs.** Bootstrap 5.2, Bootstrap Icons and MathJax 3 load from jsDelivr, the fonts from Google Fonts, and Plotly on the analytics dashboard. Where the network is blocked, pages render unstyled and log console errors that aren't the site's.
+- **Vendored assets.** The site serves Bootstrap 5.2.0 and Bootstrap Icons 1.11.3 from `assets/lib/`, and the Exo 2 and Roboto fonts from `assets/fonts/`, each with its licence. They are the files of the npm packages, unchanged, and nothing updates them: to upgrade one, copy the new version's files into a directory named for it and change the links in `_layouts/default.html`. `assets/sass/_fonts.scss` declares the fonts and says where its files and rules come from. It covers the Latin subsets and Roboto's symbols only, so text in another script falls back to a system font until you add its subset. Don't name a directory `vendor`: `.gitignore` ignores it at every level.
+- **CDNs.** MathJax 3 loads from jsDelivr, and Plotly on the analytics dashboard from its own CDN. Where the network is blocked, maths stays as TeX source, the dashboard's charts are missing and the console logs errors that aren't the site's.
 - **Keep `jekyll serve` local.** `jekyll serve --host 0.0.0.0` exposes the server to the network and sets `site.url` to `http://0.0.0.0:4000`. Use it only inside a container.
 
 ## Pull requests and commits
