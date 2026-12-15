@@ -7,5 +7,5 @@ image: continuous-time-thumb.png
 order: 7
 type: book
 category: community
-new: true
+new_until: "2027-02-24"
 ---

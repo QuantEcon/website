@@ -7,5 +7,5 @@ image: quantmfr-cover.png
 order: 2
 type: book
 category: community
-new: true
+new_until: "2027-01-06"
 ---
