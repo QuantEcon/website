@@ -2,6 +2,12 @@
 title: Workshops and Seminars
 permalink: /workshops/
 menu_item: false
+redirect_from:
+  - /chicago-fed-workshop/
+  - /copenhagen-summer-school-2018/
+  - /econometric-society-workshop/
+  - /unsw-workshop-2017/
+  - /wams-2017/
 ---
 <h1>Workshops and Seminars</h1>
 
@@ -10,8 +16,10 @@ menu_item: false
 <p class="mb-5">Interested in hosting a workshop? <a href="mailto:contact@quantecon.org">Contact us</a>.</p>
 
 {% assign all_workshops = site.workshops | sort: "date" | reverse %}
-{% assign recent_workshops = all_workshops | where_exp: "w", "w.year >= 2024" %}
-{% assign past_workshops = all_workshops | where_exp: "w", "w.year < 2024" %}
+{% comment %}Recent: this year and the two before it, by the build's date.{% endcomment %}
+{% assign recent_from = site.time | date: "%Y" | plus: 0 | minus: 2 %}
+{% assign recent_workshops = all_workshops | where_exp: "w", "w.year >= recent_from" %}
+{% assign past_workshops = all_workshops | where_exp: "w", "w.year < recent_from" %}
 {% assign past_years = past_workshops | map: "year" | uniq | sort | reverse %}
 
 <h2>Recent Workshops</h2>
@@ -22,7 +30,7 @@ menu_item: false
     <div class="workshop-details">
         <ul>
             <li><span>Presenters:</span> {{ workshop.presenters }}</li>
-            {% if workshop.repo_url %}<li><a href="{{ workshop.repo_url }}">{{ workshop.title }}</a></li>{% endif %}
+            <li>{% if workshop.repo_url %}<a href="{{ workshop.repo_url }}">{{ workshop.title }}</a>{% else %}{{ workshop.title }}{% endif %}</li>
         </ul>
         {% if workshop.description %}
         <div class="workshop-copy">
@@ -54,7 +62,7 @@ menu_item: false
             <div class="workshop-details">
                 <ul>
                     <li><span>Presenters:</span> {{ workshop.presenters }}</li>
-                    {% if workshop.repo_url %}<li><a href="{{ workshop.repo_url }}">{{ workshop.title }}</a></li>{% endif %}
+                    <li>{% if workshop.repo_url %}<a href="{{ workshop.repo_url }}">{{ workshop.title }}</a>{% else %}{{ workshop.title }}{% endif %}</li>
                 </ul>
             </div>
         </div>
