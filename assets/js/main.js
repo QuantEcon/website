@@ -69,33 +69,101 @@
   }
 
   /**
-   * Mobile nav toggle
+   * Navigation: the mobile menu button and the dropdown buttons
    */
+  const navbar = select('#navbar')
   const navToggle = select('.mobile-nav-toggle')
-  if (navToggle) {
-    navToggle.addEventListener('click', function(e) {
-      select('#navbar').classList.toggle('navbar-mobile')
-      this.classList.toggle('bi-list')
-      this.classList.toggle('bi-x')
+  const dropdownToggles = select('.navbar .dropdown > .dropdown-toggle', true)
+  const isMobileNav = () => !!navbar && navbar.classList.contains('navbar-mobile')
+  const setExpanded = (toggle, open) => toggle.setAttribute('aria-expanded', open ? 'true' : 'false')
+
+  // The mobile menu lists every submenu open; on wider screens they start closed
+  const setMobileNav = (open) => {
+    navbar.classList.toggle('navbar-mobile', open)
+    const icon = navToggle.querySelector('i')
+    if (icon) {
+      icon.classList.toggle('bi-list', !open)
+      icon.classList.toggle('bi-x', open)
+    }
+    setExpanded(navToggle, open)
+    navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu')
+    dropdownToggles.forEach(toggle => setExpanded(toggle, open))
+  }
+
+  if (navbar && navToggle) {
+    navToggle.addEventListener('click', () => setMobileNav(!isMobileNav()))
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isMobileNav()) {
+        setMobileNav(false)
+        navToggle.focus()
+      }
     })
   }
 
-  /**
-   * Mobile nav dropdowns activate
-   */
-  select('.navbar .dropdown > .dropdown-toggle', true).forEach(el => {
-    el.addEventListener('click', function(e) {
-      if (select('#navbar').classList.contains('navbar-mobile')) {
-        e.preventDefault()
-        this.nextElementSibling.classList.toggle('dropdown-active')
+  // Each dropdown button opens and closes its menu at every width; aria-expanded
+  // carries the state, and the CSS shows a desktop menu while it is "true"
+  dropdownToggles.forEach((toggle, i) => {
+    const item = toggle.parentElement
+    const menu = toggle.nextElementSibling
+    setExpanded(toggle, false)
+    toggle.querySelectorAll('i').forEach(icon => icon.setAttribute('aria-hidden', 'true'))
+    if (menu) {
+      if (!menu.id) menu.id = 'nav-submenu-' + (i + 1)
+      toggle.setAttribute('aria-controls', menu.id)
+    }
+    toggle.addEventListener('click', (e) => {
+      e.preventDefault()
+      const open = toggle.getAttribute('aria-expanded') !== 'true'
+      if (open && !isMobileNav()) {
+        dropdownToggles.forEach(other => { if (other !== toggle) setExpanded(other, false) })
       }
+      setExpanded(toggle, open)
+    })
+    item.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !isMobileNav() && toggle.getAttribute('aria-expanded') === 'true') {
+        e.stopPropagation()
+        setExpanded(toggle, false)
+        toggle.focus()
+      }
+    })
+    item.addEventListener('focusout', (e) => {
+      if (!isMobileNav() && !item.contains(e.relatedTarget)) setExpanded(toggle, false)
+    })
+  })
+
+  // A click elsewhere closes an open desktop menu
+  document.addEventListener('click', (e) => {
+    if (isMobileNav()) return
+    dropdownToggles.forEach(toggle => {
+      if (!toggle.parentElement.contains(e.target)) setExpanded(toggle, false)
     })
   })
 
   /**
+   * Skip link: move keyboard focus to the main content, not just the scroll position
+   */
+  const skipLink = select('.skip-link')
+  if (skipLink) {
+    skipLink.addEventListener('click', () => {
+      const main = select('#main')
+      if (main) {
+        main.setAttribute('tabindex', '-1')
+        main.focus()
+      }
+    })
+  }
+
+  /**
+   * News cards collapse with Bootstrap's script; if it didn't load, show them open
+   */
+  if (!(window.bootstrap && window.bootstrap.Collapse)) {
+    select('.news-card .collapse', true).forEach(el => el.classList.add('show'))
+  }
+
+  /**
    * Smooth scroll for anchor links
    */
-  select('a[href^="#"]', true).forEach(el => {
+  select('a[href^="#"]:not(.skip-link)', true).forEach(el => {
     el.addEventListener('click', function(e) {
       if (!this.hash || this.hash === '#') return
       const target = select(this.hash)
