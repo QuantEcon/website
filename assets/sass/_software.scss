@@ -1,0 +1,196 @@
+/*--------------------------------------------------------------
+# Software page (/software/)
+#
+# This partial can't see the Sass variables in main.scss, so it uses
+# the --qe-* custom properties on :root. The status label colours are
+# set here, darkened where needed to pass WCAG AA with their text.
+#
+# main.scss emits its own rules after this partial (`.qe-card`,
+# `.qe-card a`, `section`), so rules here that override them carry an
+# extra class or element to win.
+--------------------------------------------------------------*/
+
+.software-intro {
+  max-width: 46rem;
+  margin-bottom: 2.5rem;
+
+  p {
+    font-size: 1.15rem;
+    color: #555;
+  }
+}
+
+// main.scss pads every <section> by 5rem, after this partial.
+section.software-section {
+  padding: 0;
+  overflow: visible;
+  margin-bottom: 3.5rem;
+
+  .qe-section-title {
+    margin-bottom: 0.75rem;
+  }
+}
+
+.software-lead {
+  max-width: 46rem;
+  color: #666;
+  margin-bottom: 1.5rem;
+}
+
+.software-desc {
+  font-size: 0.9rem;
+  color: #666;
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+/* QuantEcon libraries: larger cards with their own links */
+.qe-card.software-hero {
+  border-top: 4px solid var(--qe-blue);
+
+  // The card itself isn't a link, so it doesn't lift on hover.
+  &:hover {
+    box-shadow: none;
+    transform: none;
+  }
+
+  h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--qe-dark);
+    margin: 0 0 0.5rem;
+  }
+
+  .software-desc {
+    font-size: 0.95rem;
+    color: #555;
+  }
+
+  .software-note a,
+  .software-links a {
+    color: var(--qe-link);
+
+    &:hover {
+      color: var(--qe-link-hover);
+      text-decoration: underline;
+    }
+  }
+}
+
+.software-hero-logo {
+  width: 64px;
+  border-radius: 8px;
+}
+
+.software-install {
+  margin: 0.9rem 0 0.6rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--qe-light);
+  border: 1px solid var(--qe-border);
+  border-radius: 6px;
+  font-size: 0.85rem;
+
+  code {
+    color: var(--qe-dark);
+  }
+}
+
+.software-note {
+  font-size: 0.85rem;
+  color: #666;
+
+  p {
+    margin: 0;
+  }
+}
+
+.software-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Cards for tools, community libraries and companion packages */
+.software-card-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--qe-dark);
+  margin: 0 0 0.25rem;
+}
+
+.software-logo {
+  width: 48px;
+  border-radius: 6px;
+}
+
+.software-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  background: var(--qe-light);
+  color: var(--qe-blue);
+  font-size: 1.6rem;
+}
+
+.software-install-inline {
+  display: inline-block;
+  margin-top: 0.6rem;
+  padding: 0.15rem 0.5rem;
+  background: var(--qe-light);
+  border-radius: 4px;
+  font-size: 0.8rem;
+  color: var(--qe-dark);
+}
+
+/* Maturity labels */
+.software-status {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.15em 0.6em;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  vertical-align: middle;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+
+  &--stable {
+    background: #4a7c3c; // darker than --qe-green to pass WCAG AA (4.95:1) with white text
+    color: #fff;
+  }
+
+  &--beta {
+    background: var(--qe-blue);
+    color: #fff;
+  }
+
+  &--alpha {
+    background: var(--qe-yellow);
+    color: #333;
+  }
+}
+
+.software-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+  color: #666;
+
+  .software-status {
+    margin: 0 0.4rem 0 0;
+  }
+}
