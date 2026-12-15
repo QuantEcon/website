@@ -91,6 +91,8 @@ To add something, copy the front matter of an existing file of the same kind. Th
 | A page | `pages/*.md` or `pages/*.html` | Set `permalink:`, or the page is published under `/pages/` |
 | A redirect | `redirect_from:` in the target page's front matter | As in `pages/activity.md` |
 
+A book's `new_until: "YYYY-MM-DD"` shows a NEW badge on `/books/` and the home page until that date: set it to six months after the book went online. The build compares it with the build's date in Sydney time, so the badge goes at the first build after that date, and nothing rebuilds the site when the date arrives. A lecture series' `translations` list (`lang`, the language's name in its own script; `code`, its language tag; `url`) adds an "Also in:" line to its card on `/lectures/`.
+
 The navigation is in `_layouts/default.html`. Styles go in `assets/main.scss`, which defines the Sass variables in README's "Brand Colours", or in a partial in `assets/sass/` that it loads with `@use`. A partial can't see those variables (the build fails with "Undefined variable"), so use the `--qe-*` custom properties that `main.scss` sets on `:root`, such as `var(--qe-blue)`, as `_about.scss` does.
 
 `_layouts/default.html` adds a `js` class to `<html>` before first paint. Style states that need JavaScript, such as a collapsed list, under `.js`, and hide controls that need it under `html:not(.js)`: nothing then moves when scripts run, and without JavaScript everything shows. Have the script remove the class if it fails, or what it collapsed stays hidden. The `/activity/` filter and its "N changes" lists, and the `/news/` rail's filter and panel, work this way.
