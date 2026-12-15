@@ -11,6 +11,7 @@
   <!-- Styles for JavaScript-only states key on html.js: set it before first paint, so nothing moves -->
   <script>document.documentElement.classList.add('js')</script>
 
+  {% if jekyll.environment == "production" %}
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
   <script>
@@ -20,6 +21,7 @@
 
     gtag('config', '{{ site.google_analytics }}');
   </script>
+  {% endif %}
 
   <meta charset="utf-8">
   <title>{{ page_title }}</title>

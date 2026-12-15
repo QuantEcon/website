@@ -113,7 +113,7 @@ The navigation is in `_layouts/default.html`. Styles go in `assets/main.scss`, w
 - **`url` is load-bearing.** `url: "https://quantecon.org"` in `_config.yml` makes og:url, share links, the feed, the sitemap and the redirect stubs absolute, and the Actions build doesn't set it for you. `jekyll serve` swaps in `http://localhost:4000`, so check absolute URLs in a `jekyll build`. Netlify previews keep the production `url`, so their absolute links and redirects lead to quantecon.org.
 - **Sydney time.** `timezone: Australia/Sydney` sets `TZ` for every build, CI included, so `site.time` and post dates are Sydney times. A `date:` with another UTC offset can move a post to another day, and so to another URL.
 - **Defaults.** Every file gets `layout: default` unless it sets a layout, so a post needs `layout: post`. A lecture or book without `order` sorts last (99).
-- **Analytics everywhere.** The Google Analytics tag is on every page in every environment, local builds and previews included.
+- **Analytics in production only.** `_layouts/default.html` adds the Google Analytics tag only when `JEKYLL_ENV=production`, as the CI build and the GitHub Pages deploy set it. Netlify deploy previews (`JEKYLL_ENV=development` in `netlify.toml`), `jekyll serve` and a plain `jekyll build` leave it out, so they don't count as visits.
 - **CDNs.** Bootstrap 5.2, Bootstrap Icons and MathJax 3 load from jsDelivr, the fonts from Google Fonts, and Plotly on the analytics dashboard. Where the network is blocked, pages render unstyled and log console errors that aren't the site's.
 - **Keep `jekyll serve` local.** `jekyll serve --host 0.0.0.0` exposes the server to the network and sets `site.url` to `http://0.0.0.0:4000`. Use it only inside a container.
 
