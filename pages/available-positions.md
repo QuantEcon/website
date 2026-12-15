@@ -1,6 +1,7 @@
 ---
 title: Research Assistants
 permalink: /positions/
+redirect_from: /quantecon-summer-research-student-open-source-software-development/
 menu_item: false
 ---
 
