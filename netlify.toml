@@ -8,6 +8,8 @@
 [build.environment]
   RUBY_VERSION = "3.4.1"
   BUNDLE_PATH = "vendor/bundle"
+  # Fail when Gemfile.lock does not match Gemfile, as CI and the deploy do
+  BUNDLE_FROZEN = "true"
 
 # Deploy preview context (PRs)
 [context.deploy-preview]
