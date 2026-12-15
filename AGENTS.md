@@ -28,7 +28,7 @@ It is a Jekyll 4.4 static site with a plugin of its own. GitHub Actions deploys 
 | `feed.xml`, `sitemap.xml` | The RSS feed and the sitemap, both hand-written Liquid templates. The jekyll-feed plugin skips `/feed.xml` because this file exists, so edit the template |
 | `.github/workflows/` | `build.yml`, the checks on every pull request, and `deploy.yml`, the GitHub Pages deploy |
 | `.github/scripts/` | The Activity data check and two test suites, with a frozen copy of the data in `fixtures/activity/` |
-| `archive/` | Retired pages: still published, but nothing links to them |
+| `archive/` | Retired pages, kept for reference: `exclude:` in `_config.yml` keeps them out of the build, so they aren't published |
 | `PLAN-IMPROVEMENTS.md` | A maintenance checklist from January 2026, partly out of date |
 
 `_includes/quantecon-menubar.html` is unused: nothing includes it.
@@ -109,7 +109,7 @@ The navigation is in `_layouts/default.html`. Styles go in `assets/main.scss`, w
 
 ## Gotchas
 
-- **Root files are published.** Jekyll publishes every file that `exclude:` in `_config.yml` doesn't list and whose name doesn't start with `_` or `.`, and it copies files without front matter as they are: `README.md` and `netlify.toml` are on quantecon.org. Add any new root file that isn't part of the site to `exclude:`, as `AGENTS.md` is.
+- **Root files are published.** Jekyll publishes every file that `exclude:` in `_config.yml` doesn't list and whose name doesn't start with `_` or `.`, and it copies files without front matter as they are. Add any new root file that isn't part of the site to `exclude:`, as `AGENTS.md`, `README.md` and `netlify.toml` are.
 - **`url` is load-bearing.** `url: "https://quantecon.org"` in `_config.yml` makes og:url, share links, the feed, the sitemap and the redirect stubs absolute, and the Actions build doesn't set it for you. `jekyll serve` swaps in `http://localhost:4000`, so check absolute URLs in a `jekyll build`. Netlify previews keep the production `url`, so their absolute links and redirects lead to quantecon.org.
 - **Sydney time.** `timezone: Australia/Sydney` sets `TZ` for every build, CI included, so `site.time` and post dates are Sydney times. A `date:` with another UTC offset can move a post to another day, and so to another URL.
 - **Defaults.** Every file gets `layout: default` unless it sets a layout, so a post needs `layout: post`. A lecture or book without `order` sorts last (99).
