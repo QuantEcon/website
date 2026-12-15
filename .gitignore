@@ -1,7 +1,6 @@
 _site
 .DS_Store
 really-simple*.gem
-Gemfile.lock
 .devcontainer
 .jekyll-cache
 vendor/
