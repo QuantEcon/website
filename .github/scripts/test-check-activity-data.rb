@@ -452,6 +452,11 @@ class ReporterPullRequestLimitTest < Minitest::Test
     check = STEPS.index { |step| step["name"] == "Check Activity data" }
     assert_operator check, :>, setup_ruby
     assert_equal "ruby #{CHECK_SCRIPT} --base HEAD^1", STEPS[check]["run"]
+    front_matter = STEPS.index { |step| step["name"] == "Check front matter" }
+    assert_operator front_matter, :>, setup_ruby
+    assert_equal "ruby .github/scripts/check-front-matter.rb", STEPS[front_matter]["run"]
+    build = STEPS.index { |step| step["run"].to_s.include?("jekyll build") }
+    assert_operator build, :>, front_matter, "the checks run before the build"
   end
 
   def test_a_new_day_file_passes
