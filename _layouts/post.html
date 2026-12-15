@@ -5,7 +5,7 @@ layout: default
 <article class="post-article">
   <header class="post-header">
     <div class="post-meta">
-      <time>{{ page.date | date: "%B %-d, %Y" }}</time>
+      <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time>
       {% if page.tag %}
         {% for tag in page.tag %}
           <span class="qe-badge qe-badge--{{ tag | downcase | replace: ' ', '-' }}">{{ tag }}</span>
