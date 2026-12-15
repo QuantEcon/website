@@ -30,6 +30,6 @@ gem "http_parser.rb", "~> 0.6.0", :platforms => [:jruby]
 gem 'jekyll-redirect-from'
 gem "webrick", "~> 1.8"
 
-# Liquid 4 requires bigdecimal, which stopped being a default gem in Ruby 3.4.
-# Jekyll doesn't depend on it, so name it here or `jekyll build` can't load.
+# Liquid 4 requires bigdecimal, which Ruby 3.4 no longer installs as a default
+# gem, and no gem in the bundle depends on it since google-protobuf 4.37.0.
 gem "bigdecimal"
