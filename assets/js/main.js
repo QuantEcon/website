@@ -91,12 +91,24 @@
   }
 
   if (navbar && navToggle) {
-    navToggle.addEventListener('click', () => setMobileNav(!isMobileNav()))
+    navToggle.addEventListener('click', () => {
+      const open = !isMobileNav()
+      setMobileNav(open)
+      // Start keyboard focus on the menu's first link, not on the button after it
+      if (open) {
+        const first = select('#navbar > ul a[href], #navbar > ul button', true).find(el => el.offsetParent !== null)
+        if (first) first.focus()
+      }
+    })
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && isMobileNav()) {
         setMobileNav(false)
         navToggle.focus()
       }
+    })
+    // The open menu covers the page, so focus that moves out of it closes it
+    navbar.addEventListener('focusout', (e) => {
+      if (isMobileNav() && e.relatedTarget && !navbar.contains(e.relatedTarget)) setMobileNav(false)
     })
   }
 
@@ -113,23 +125,49 @@
     }
     toggle.addEventListener('click', (e) => {
       e.preventDefault()
-      const open = toggle.getAttribute('aria-expanded') !== 'true'
+      // A mouse click on a menu that hover has just opened keeps it open
+      const keepOpen = item.dataset.hoverOpen === 'true' && e.detail !== 0
+      delete item.dataset.hoverOpen
+      const open = keepOpen || toggle.getAttribute('aria-expanded') !== 'true'
       if (open && !isMobileNav()) {
         dropdownToggles.forEach(other => { if (other !== toggle) setExpanded(other, false) })
       }
       setExpanded(toggle, open)
     })
-    item.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !isMobileNav() && toggle.getAttribute('aria-expanded') === 'true') {
-        e.stopPropagation()
-        setExpanded(toggle, false)
-        toggle.focus()
-      }
+    // Hover opens a desktop menu through the same state, so aria-expanded always
+    // matches what is shown. Only pointerenter opens it: after Escape or a click
+    // closes it, it stays closed until the pointer leaves and comes back.
+    item.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse' || isMobileNav() || toggle.getAttribute('aria-expanded') === 'true') return
+      dropdownToggles.forEach(other => { if (other !== toggle) setExpanded(other, false) })
+      setExpanded(toggle, true)
+      item.dataset.hoverOpen = 'true'
+    })
+    item.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'mouse' || isMobileNav()) return
+      delete item.dataset.hoverOpen
+      setExpanded(toggle, false)
     })
     item.addEventListener('focusout', (e) => {
       if (!isMobileNav() && !item.contains(e.relatedTarget)) setExpanded(toggle, false)
     })
   })
+
+  // Escape closes an open desktop menu wherever focus is, including one that
+  // hover opened, and returns focus to its button if focus was in the menu
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || isMobileNav()) return
+    dropdownToggles.forEach(toggle => {
+      if (toggle.getAttribute('aria-expanded') !== 'true') return
+      const item = toggle.parentElement
+      delete item.dataset.hoverOpen
+      setExpanded(toggle, false)
+      if (item.contains(document.activeElement)) toggle.focus()
+    })
+  })
+
+  // From here on, main.js shows and hides the desktop menus, not CSS :hover
+  if (navbar) navbar.classList.add('nav-enhanced')
 
   // A click elsewhere closes an open desktop menu
   document.addEventListener('click', (e) => {
@@ -154,10 +192,11 @@
   }
 
   /**
-   * News cards collapse with Bootstrap's script; if it didn't load, show them open
+   * News cards collapse with Bootstrap's script; if it didn't load, show them
+   * open, with plain-text titles in place of buttons that would do nothing
    */
   if (!(window.bootstrap && window.bootstrap.Collapse)) {
-    select('.news-card .collapse', true).forEach(el => el.classList.add('show'))
+    select('.news-cards', true).forEach(el => el.classList.add('news-cards--static'))
   }
 
   /**

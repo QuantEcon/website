@@ -344,15 +344,23 @@ img {
         color: $color-link;
       }
     }
-    // main.js sets aria-expanded on the button; without JavaScript, keyboard focus opens the menu
-    &:hover>ul,
-    &>.dropdown-toggle[aria-expanded="true"]+ul,
-    html:not(.js) &:focus-within>ul {
+    // main.js opens a menu, on a click or on hover, by setting its button's
+    // aria-expanded, so the menu is shown exactly when the button says it is
+    &>.dropdown-toggle[aria-expanded="true"]+ul {
       opacity: 1;
       top: 100%;
       visibility: visible;
     }
   }
+}
+
+// Until main.js marks the navbar .nav-enhanced, or if it never loads, hover and
+// keyboard focus open a menu
+.navbar:not(.nav-enhanced) .dropdown:hover>ul,
+.navbar:not(.nav-enhanced) .dropdown:focus-within>ul {
+  opacity: 1;
+  top: 100%;
+  visibility: visible;
 }
 
 @media (max-width: 1366px) {
@@ -449,6 +457,14 @@ img {
     background: none;
     border: none;
     cursor: pointer;
+    // The header's white hover colour and focus ring would vanish on the white menu
+    &:hover {
+      color: $color-link;
+    }
+    &:focus-visible {
+      outline-color: $color-link;
+      outline-offset: -2px;
+    }
   }
   a:hover:before,
   li:hover>a:before,
@@ -1488,19 +1504,24 @@ section {
   outline: none;
 }
 
-// Without JavaScript every card is open, and the button does nothing
-html:not(.js) {
-  .news-card .collapse {
+// The title as plain text, for when the cards can't collapse
+.news-card-title-text {
+  display: none;
+}
+
+// Without JavaScript, or when Bootstrap's collapse script didn't load (main.js
+// then adds .news-cards--static), every card is open and its title is plain
+// text, so there is no button that does nothing
+html:not(.js) .news-cards,
+.news-cards.news-cards--static {
+  .collapse {
     display: block;
   }
   .news-card-button {
-    cursor: auto;
-    &::after {
-      content: none;
-    }
-  }
-  .news-card-toggle {
     display: none;
+  }
+  .news-card-title-text {
+    display: inline;
   }
 }
 

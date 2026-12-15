@@ -86,7 +86,7 @@ layout: default
     <div class="news-card-header">
       <div class="news-card-date">{{ post.date | date: "%b %-d, %Y" }}</div>
       <h3 class="news-card-title">
-        <button class="news-card-button" type="button" data-bs-toggle="collapse" data-bs-target="#news-body-{{ forloop.index }}" aria-expanded="false" aria-controls="news-body-{{ forloop.index }}">{{ post.title | escape }}<span class="news-card-toggle" aria-hidden="true"><i class="bi bi-chevron-down"></i></span></button>
+        <button class="news-card-button" type="button" data-bs-toggle="collapse" data-bs-target="#news-body-{{ forloop.index }}" aria-expanded="false" aria-controls="news-body-{{ forloop.index }}">{{ post.title | escape }}<span class="news-card-toggle" aria-hidden="true"><i class="bi bi-chevron-down"></i></span></button><span class="news-card-title-text">{{ post.title | escape }}</span>
         {% if post.tag %}
           {% for tag in post.tag %}
             <span class="qe-badge qe-badge--{{ tag | downcase | replace: ' ', '-' }}">{{ tag }}</span>
