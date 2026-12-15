@@ -16,7 +16,7 @@
           <img src="/assets/img/projects/{{ p.image }}" alt="" class="software-logo">
           {%- endif %}
         </div>
-        <div>
+        <div class="software-card-body">
           <h3 class="software-card-title">{{ p.name | escape }}{% if p.status %} <span class="software-status software-status--{{ p.status }}">{{ p.status | capitalize }}</span>{% endif %}</h3>
           <div class="software-desc">{{ p.description | markdownify }}</div>
           {%- if p.install %}
