@@ -8,4 +8,4 @@ role: "Design and Marketing"
 
 Jingni Yang is a decision theorist and assistant professor at the
 School of Economics at University of Sydney.  She was previously a
-researcher at the Computational Media Lab, School of Computing, ANU
+researcher at the Computational Media Lab, School of Computing, ANU.

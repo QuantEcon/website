@@ -2,7 +2,7 @@
 name: Spencer Lyon
 last_name: Lyon
 image: /assets/img/team/spencer.jpg
-link: http://spencerlyon.com/
+link: https://github.com/sglyon
 role: "Previous Developers"
 tag: "Lead Developer"
 ---
