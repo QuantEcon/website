@@ -2,7 +2,7 @@
 layout: post
 title: "Announcing our new intern: Welcome Anju Joon"
 author: Anju Joon
-excerpt: Quantecon team welcomes Anju Joon as a summer intern
+excerpt: QuantEcon team welcomes Anju Joon as a summer intern
 tag: [news]
 ---
 

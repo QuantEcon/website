@@ -2,8 +2,7 @@
 layout: post
 title: QuantEcon workshop at the University of Melbourne
 author: Matt McKay
-excerpt: QuantEcon delivered a workshop at the University of Melbourne
-#type: article
+excerpt: QuantEcon delivered a workshop at the University of Melbourne.
 tag: [workshop]
 ---
 

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Comparing Bayesian and Frequent Approaches"
+title: "Comparing Bayesian and Frequentist Approaches"
 author: Natasha Watkins
 excerpt: A new lecture uses Python to compare Bayesian and Frequentist approaches to estimating parameters of a distribution.
 tag: [lectures]

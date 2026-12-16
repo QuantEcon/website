@@ -16,8 +16,8 @@ The QuantEcon Early Career Researcher in Computational Economics will be respons
 
 The position is funded by QuantEcon but located at The Australian National University, College of Business and Economics, Research School of Economics. Candidates should have a long-term interest in pursuing economics related research and are looking to undertake a PhD.
 
-A position description is available [here](/files/pdfs/position-description-predoc-quantecon.pdf?a7948c7e66).
+A position description was available at the time.
 
-Applications close February 25\. Please apply here: [http://jobs.anu.edu.au/cw/en/job/519358/quantecon-research-assistant-in-computational-economics](http://jobs.anu.edu.au/cw/en/job/519358/quantecon-research-assistant-in-computational-economics)
+Applications close February 25\. Applications were made through the ANU jobs site.
 
 **For more information please contact John Stachurski at [john.stachurski@anu.edu.au](mailto:john.stachurski@anu.edu.au)**

@@ -1,9 +1,9 @@
 ---
 layout: post
-title: "QuantEcon RA working with Google Search"
+title: "Former QuantEcon RA working with Google Search"
 author: Matt McKay
-excerpt: QuantEcon RA is now working with the Google Search team
+excerpt: A former QuantEcon RA is now working with the Google Search team.
 tag: [news]
 ---
 
-Congratulations to [Smit Lunagariya](https://in.linkedin.com/in/smit-lunagariya-356b93179) for your new role at Google search. Smit was a former QuantEcon research assistant and contributed extensively to the QuantEcon project. We hope you enjoy your new role in the machine learning team.
+Congratulations to [Smit Lunagariya](https://in.linkedin.com/in/smit-lunagariya-356b93179) on his new role at Google Search. Smit was a QuantEcon research assistant and contributed extensively to the QuantEcon project. We hope he enjoys his new role in the machine learning team.

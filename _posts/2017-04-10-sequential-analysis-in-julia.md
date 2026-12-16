@@ -6,4 +6,4 @@ excerpt: A Julia version of 'A Problem that Stumped Milton Friedman' is now avai
 tag: [lectures]
 ---
 
-A Julia version of [A Problem that Stumped Milton Friedman](https://lectures.quantecon.org/jl/dynamic_programming/wald_friedman.html) is now available. The lecture covers sequential analysis - a technique developed by Abraham Wald to solve decision making problems.
+A Julia version of [A Problem that Stumped Milton Friedman](https://julia.quantecon.org/dynamic_programming/wald_friedman.html) is now available. The lecture covers sequential analysis - a technique developed by Abraham Wald to solve decision making problems.

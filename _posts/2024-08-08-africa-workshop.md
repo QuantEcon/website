@@ -2,8 +2,7 @@
 layout: post
 title: "Africa summer course 2024"
 author: Matt McKay
-excerpt: QuantEcon has just delivered our Africa summer course
-#type: news
+excerpt: QuantEcon delivered its Africa summer course in July and August 2024 across three universities in West Africa.
 tag: [workshop]
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: Contributing to QuantEcon Lectures
 permalink: /contribute-lectures/
+redirect_from: /contribute/
 menu_item: false
 ---
 # Contributing to QuantEcon Lectures
@@ -8,9 +9,13 @@ menu_item: false
 The QuantEcon Lectures are built using [Jupyter Book](https://jupyterbook.org/) and written in [MyST Markdown](https://myst-parser.readthedocs.io/). Each lecture series has its own repository:
 
 * [Python Programming for Economics and Finance](https://github.com/QuantEcon/lecture-python-programming)
-* [Quantitative Economics with Python](https://github.com/QuantEcon/lecture-python)
-* [Advanced Quantitative Economics with Python](https://github.com/QuantEcon/lecture-python-advanced)
+* [A First Course in Quantitative Economics with Python](https://github.com/QuantEcon/lecture-python-intro)
+* [Intermediate Quantitative Economics with Python](https://github.com/QuantEcon/lecture-python.myst)
+* [Advanced Quantitative Economics with Python](https://github.com/QuantEcon/lecture-python-advanced.myst)
+* [Quantitative Economics with JAX](https://github.com/QuantEcon/lecture-jax)
+* [Continuous Time Markov Chains](https://github.com/QuantEcon/continuous_time_mcs)
 * [Quantitative Economics with Julia](https://github.com/QuantEcon/lecture-julia.myst)
+* [Introduction to Economic Modeling and Data Science](https://github.com/QuantEcon/lecture-datascience.myst)
 
 ## How to Contribute
 
@@ -56,8 +61,10 @@ Use **bold** for definitions and _italic_ for emphasis. For example,
 
 ### Titles and Headings
 
-* Capitalize all words in titles
+* Capitalize all words only in lecture titles
   > Example: "How it Works: Data, Variables and Names"
+* Capitalize only the first word of every other heading (sections, subsections and so on), plus proper nouns
+  > Example: "Binary packages with Python frontends"
 
 ### Adding References
 
@@ -71,6 +78,6 @@ To add a new reference, add a BibTeX entry to the `references.bib` file in the l
 
 ### Helpful Links
 
-* [QuantEcon Style Guide](https://manual.quantecon.org/intro.html)
+* [QuantEcon Style Guide](https://manual.quantecon.org/styleguide/writing.html)
 * [MyST Markdown Guide](https://myst-parser.readthedocs.io/en/latest/)
 * [Jupyter Book Documentation](https://jupyterbook.org/en/stable/)
