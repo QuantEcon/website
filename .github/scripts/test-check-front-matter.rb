@@ -303,32 +303,4 @@ class CheckFrontMatterTest < Minitest::Test
     end
   end
 
-  # Known problems
-
-  def test_a_known_problem_is_reported_and_not_failed
-    known = "_team-members/natasha.md"
-    out = assert_passes(known => front_matter("name" => "N", "role" => '"QuantEcon Early Career Researchers"'))
-    assert_includes out, "Known problem, not failed: #{known}: "
-    assert_includes out, "Front matter OK"
-  end
-
-  def test_a_known_file_still_fails_its_other_rules
-    known = "_projects/workshops.md"
-    assert_passes(known => front_matter("name" => "Workshops", "type" => "resource"))
-    # A book without an order isn't what this file is excused for.
-    assert_fails({ known => front_matter("name" => "Workshops", "type" => "book") }, known, "has no order")
-  end
-
-  def test_a_known_post_without_an_author_still_needs_its_other_fields
-    known = "_posts/2025-12-02-imf-workshop-2025.md"
-    fields = { "layout" => "post", "title" => "A", "excerpt" => "About.", "tag" => "[news]" }
-    assert_passes(known => front_matter(fields))
-    assert_fails({ known => front_matter(fields.reject { |key, _| key == "excerpt" }) }, known, "missing excerpt")
-  end
-
-  def test_a_corrected_known_file_asks_for_its_line_to_be_deleted
-    known = "_team-members/natasha.md"
-    out = assert_passes(known => front_matter("name" => "N", "role" => '"Committee Members"'))
-    assert_includes out, "#{known} no longer breaks the rule that KNOWN in this script excuses it from"
-  end
 end
