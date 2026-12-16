@@ -209,6 +209,16 @@
 
     <script src="/assets/js/main.js?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
 
+    {%- comment %}
+      MathJax loads only on a page whose front matter sets mathjax: true. The home page and
+      /news/ show the excerpts and bodies of posts, so they load it when any post sets it.
+    {% endcomment %}
+    {%- assign load_mathjax = page.mathjax %}
+    {%- if page.layout == "home" or page.layout == "news" %}
+      {%- assign maths_posts = site.posts | where: "mathjax", true %}
+      {%- if maths_posts.size > 0 %}{% assign load_mathjax = true %}{% endif %}
+    {%- endif %}
+    {%- if load_mathjax %}
     <script>
       MathJax = {
         tex: {
@@ -218,6 +228,7 @@
       };
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    {%- endif %}
 
   </body>
 
