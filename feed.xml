@@ -1,28 +1,24 @@
 ---
 layout: null
 ---
-
 <?xml version="1.0" encoding="UTF-8" ?>
-<rss version="2.0">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 
     <channel>
-        <title>{{ site.title }}</title>
+        <title>{{ site.title | xml_escape }}</title>
         <link>{{ site.url }}</link>
-        <description>{{ site.description }}</description>
+        <atom:link href="{{ '/feed.xml' | absolute_url }}" rel="self" type="application/rss+xml"/>
+        <description>{{ site.description | xml_escape }}</description>
         <lastBuildDate>{{ site.time | date_to_rfc822 }}</lastBuildDate>
         {% for post in site.posts %}
         <item>
-            <title>{{ post.title }}</title>
-            <link>
-                {{ post.url | prepend: site.url }}
-            </link>
+            <title>{{ post.title | xml_escape }}</title>
+            <link>{{ post.url | prepend: site.url }}</link>
             <description>
                 {{ post.content | strip_html | truncate: 400 | escape }}
             </description>
             <pubDate>{{ post.date | date_to_rfc822 }}</pubDate>
-            <guid>
-                {{ post.url | prepend: site.url }}
-            </guid>
+            <guid isPermaLink="true">{{ post.url | prepend: site.url }}</guid>
         </item>
         {% endfor %}
     </channel>
