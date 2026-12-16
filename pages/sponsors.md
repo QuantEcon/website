@@ -41,7 +41,7 @@ menu_item: false
                 alt="Sponsored by the Alfred P. Sloan Foundation"></a></p>
         </div>
         <div class="col-md-5 mt-5 mt-md-0">
-          <p class="m-0"><a href="https://schmidtfutures.com/">
+          <p class="m-0"><a href="https://www.schmidtsciences.org/">
               <img src="/assets/img/schmidt-logo.svg" alt="Schmidt Futures logo" width="400"></a></p>
         </div>
 

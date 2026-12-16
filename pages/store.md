@@ -5,7 +5,7 @@ menu_item: false
 ---
 # Merchandise Store
 
-Get your QuantEcon merch at our new store! The QuantEcon merchandise store is managed by [NumFOCUS](https://numfocus.org/) and proceeds go towards supporting the QuantEcon project.
+Get your QuantEcon merch at our store! The QuantEcon merchandise store is managed by [NumFOCUS](https://numfocus.org/) and proceeds go towards supporting the QuantEcon project.
 
 <ul class="store-items">
 	<li>
