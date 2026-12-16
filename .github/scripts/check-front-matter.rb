@@ -35,24 +35,6 @@ PROJECT_LISTS = ["_layouts/**/*.html", "_includes/**/*.html", "pages/#{CONTENT}"
 POST_NAME = /\A(\d{4})-(\d{2})-(\d{2})-[^.].*\.(md|markdown|html)\z/
 POST_FIELDS = %w[title author excerpt].freeze
 
-# Files on main that break a rule, and why each is reported and not failed: what
-# the file should say is its owner's decision, which this check can't make. Each
-# is printed on every run. Correct the file and delete its line here, and don't
-# add a line for new content.
-#   path => [the field the rule is about, what is wrong]
-KNOWN = {
-  "_team-members/natasha.md" =>
-    ["role", "its role, \"QuantEcon Early Career Researchers\", is no section of _layouts/team.html, so /team/ doesn't show this member"],
-  "_projects/workshops.md" => ["type", "no layout or page lists projects of type \"resource\", so no page shows it"],
-  "_posts/2019-04-11-run-quantecon-lectures-with-google-colab.md" =>
-    ["front matter", "its front matter never closes (line 5 runs the excerpt, the tag and the closing --- together, joined by " \
-                     "no-break spaces), so Jekyll shows those lines as the post's first paragraph and applies none of them"],
-  "_posts/2025-10-07-bank-of-portugal-workshop.md" => ["author", "it has no author"],
-  "_posts/2025-12-02-imf-workshop-2025.md" => ["author", "it has no author"],
-  "pages/2024-11-20-rba-workshop.md" =>
-    ["permalink", "it has a news post's front matter and no permalink, so it is published at /pages/2024-11-20-rba-workshop.html"]
-}.freeze
-
 def blank?(value)
   value.nil? || value.to_s.strip.empty?
 end
@@ -209,7 +191,7 @@ site_files("_posts/**/*").each do |path|
     errors << [path, "layout", "needs layout: post (it has #{data.key?('layout') ? data['layout'].inspect : 'none'}), or it renders without the post's heading and date"]
   end
   missing = POST_FIELDS.select { |field| blank?(data[field]) }
-  # One error for each field, so that KNOWN excuses a file for one of them only.
+  # One error for each missing field.
   missing.each { |field| errors << [path, field, "missing #{field}"] }
   post_tags = data["tag"].is_a?(Array) ? data["tag"] : [data["tag"]]
   if blank?(data["tag"]) || post_tags.empty?
@@ -228,25 +210,7 @@ each_file.call("pages", "pages/#{CONTENT}") do |path, data|
   errors << [path, "permalink", "has no permalink, so it is published under /pages/ and not at an address of its own"]
 end
 
-# A known file is reported, not failed, for the one field its line names.
-failures = []
-known = []
-errors.each do |path, field, message|
-  if KNOWN.key?(path) && KNOWN[path].first == field
-    known << path
-  else
-    failures << "#{path}: #{message}"
-  end
-end
-KNOWN.each do |path, (_field, why)|
-  if known.include?(path)
-    puts "Known problem, not failed: #{path}: #{why}. Correct it, then delete its line from KNOWN in this script."
-  elsif File.file?(File.join(ROOT, path))
-    puts "#{path} no longer breaks the rule that KNOWN in this script excuses it from: delete its line there."
-  end
-end
-
-failures = problems + failures
+failures = problems + errors.map { |path, _field, message| "#{path}: #{message}" }
 if failures.empty?
   counts = checked.map { |kind, count| "#{count} #{kind}" }
   puts "Front matter OK (#{counts.empty? ? 'no content files' : counts.join(', ')})"
