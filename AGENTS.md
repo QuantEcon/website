@@ -24,7 +24,7 @@ It is a Jekyll 4.4 static site with a plugin of its own. GitHub Actions deploys 
 | `_data/activity/` | Activity entries, one YAML file per UTC day and stream |
 | `_plugins/` | `activity/rows.rb` turns the Activity entries into rows, and `activity_generator.rb` exposes them to Liquid as `site.data.activity_view`. Jekyll runs both on every build |
 | `_lectures/`, `_projects/`, `_workshops/`, `_team-members/` | Collections with no pages of their own: layouts and pages list their files |
-| `assets/` | `main.scss` (the Sass entry point, which loads `sass/_*.scss` with `@use`), `js/main.js`, `img/` and `downloads/` |
+| `assets/` | `main.scss` (the Sass entry point, which loads `sass/_*.scss` with `@use`), `js/main.js`, `img/` and `downloads/`. `lib/` and `fonts/` hold third-party files, copied unchanged: see "Vendored assets" under Gotchas |
 | `feed.xml`, `sitemap.xml` | The RSS feed and the sitemap, both hand-written Liquid templates. The jekyll-feed plugin skips `/feed.xml` because this file exists, so edit the template |
 | `.github/workflows/` | `build.yml`, the checks on every pull request, and `deploy.yml`, the GitHub Pages deploy |
 | `.github/scripts/` | The Activity data check and two test suites, with a frozen copy of the data in `fixtures/activity/`, and the front-matter check with its tests |
@@ -97,6 +97,8 @@ To add something, copy the front matter of an existing file of the same kind. Th
 | A page | `pages/*.md` or `pages/*.html` | Set `permalink:`, or the page is published under `/pages/` |
 | A redirect | `redirect_from:` in the target page's front matter | As in `pages/activity.md` |
 
+**Maths.** MathJax 3 loads only on a page whose front matter sets `mathjax: true`. Without it, TeX between `$…$`, `\(…\)` or `$$…$$` shows as source, so set it on every page or post whose text has maths. A lecture, project, workshop or team member has no page of its own, so the flag does nothing on its file: set it on each page that shows the text, such as `pages/lectures.md` and `index.md` for a lecture's description. The home page and `/news/` show posts' excerpts and bodies, so they load MathJax when any post sets it. Where MathJax loads, it also typesets the text between two `$` signs that aren't maths (two prices in a paragraph, say): put such text in an element with the `mathjax_ignore` class.
+
 The navigation is in `_layouts/default.html`. Styles go in `assets/main.scss`, which defines the Sass variables in README's "Brand Colours", or in a partial in `assets/sass/` that it loads with `@use`. A partial can't see those variables (the build fails with "Undefined variable"), so use the `--qe-*` custom properties that `main.scss` sets on `:root`, such as `var(--qe-blue)`, as `_about.scss` does.
 
 `_layouts/default.html` adds a `js` class to `<html>` before first paint. Style states that need JavaScript, such as a collapsed list, under `.js`, and hide controls that need it under `html:not(.js)`: nothing then moves when scripts run, and without JavaScript everything shows. Have the script remove the class if it fails, or what it collapsed stays hidden. The `/activity/` filter and its "N changes" lists, and the `/news/` rail's filter and panel, work this way.
@@ -108,7 +110,7 @@ The navigation is in `_layouts/default.html`. Styles go in `assets/main.scss`, w
 - **Don't edit or add to `.github/scripts/fixtures/activity/`.** It is a frozen copy of the data at 4c47f03, and `test-activity.rb` checks fixed numbers against it. To see the Activity pages with that data, build a copy of the site with `_data/activity/` replaced by the fixture.
 - **Build Activity views from `site.data.activity_view`,** not from `site.data.activity`. The header comment of `_plugins/activity_generator.rb` documents every key and field. In the templates:
   - Escape every field, attributes included: nothing in the view is escaped, and summaries and PR titles come from outside the site. Turn backtick spans into `<code>` after escaping.
-  - Put the view inside an element with the `mathjax_ignore` class. MathJax runs on every page and would typeset the text between two `$` signs in a title or summary.
+  - Put the view inside an element with the `mathjax_ignore` class. Where MathJax loads (see "Maths" above), it would typeset the text between two `$` signs in a title or summary. The home page and `/news/` load it as soon as one post sets `mathjax: true`.
   - Dates are `YYYY-MM-DD` strings for UTC days, with precomputed labels. Compare them as strings, and never pass them through Liquid's `date` filter, which works in Sydney time.
   - A row's `id` is its merge key and feed guid, not an HTML id. Render the month and day anchors (`months[].id` and `months[].days[].id`): group and editions rows link to a day's anchor.
 - **A build that stops with `Activity data: <file>, entry <n> (<project>): …`** names the entry that the rows plugin can't use, with `<file>` missing its `.yml`. Correct the entry, then run the data check.
@@ -120,7 +122,8 @@ The navigation is in `_layouts/default.html`. Styles go in `assets/main.scss`, w
 - **Sydney time.** `timezone: Australia/Sydney` sets `TZ` for every build, CI included, so `site.time` and post dates are Sydney times. A `date:` with another UTC offset can move a post to another day, and so to another URL.
 - **Defaults.** Every file gets `layout: default` unless it sets a layout, so a post needs `layout: post`. A lecture or book without `order` sorts last (99).
 - **Analytics everywhere.** The Google Analytics tag is on every page in every environment, local builds and previews included.
-- **CDNs.** Bootstrap 5.2, Bootstrap Icons and MathJax 3 load from jsDelivr, the fonts from Google Fonts, and Plotly on the analytics dashboard. Where the network is blocked, pages render unstyled and log console errors that aren't the site's.
+- **Vendored assets.** The site serves Bootstrap 5.2.0 and Bootstrap Icons 1.11.3 from `assets/lib/`, and the Exo 2 and Roboto fonts from `assets/fonts/`, each with its licence. They are the files of the npm packages, unchanged, and nothing updates them: to upgrade one, copy the new version's files into a directory named for it and change the links in `_layouts/default.html`. `assets/sass/_fonts.scss` declares the fonts and says where its files and rules come from. It covers the Latin subsets and Roboto's symbols only, so text in another script falls back to a system font until you add its subset. Don't name a directory `vendor`: `.gitignore` ignores it at every level.
+- **CDNs.** MathJax 3 loads from jsDelivr, and Plotly on the analytics dashboard from its own CDN. Where the network is blocked, maths stays as TeX source, the dashboard's charts are missing and the console logs errors that aren't the site's.
 - **Keep `jekyll serve` local.** `jekyll serve --host 0.0.0.0` exposes the server to the network and sets `site.url` to `http://0.0.0.0:4000`. Use it only inside a container.
 
 ## Pull requests and commits
