@@ -2,17 +2,7 @@
 layout: default
 ---
 
-{%- comment -%}
-  /software/ lists the _projects/ files in four sections, each in `order`:
-  QuantEcon's own libraries (type: code, category: quantecon), tools
-  (type: tool, category: quantecon), community libraries (type: code,
-  category: community) and companion packages (type: companion).
-{%- endcomment -%}
-{%- assign libraries = site.projects | where: 'type', 'code' -%}
-{%- assign core = libraries | where: 'category', 'quantecon' | sort: 'order' -%}
-{%- assign community = libraries | where: 'category', 'community' | sort: 'order' -%}
-{%- assign tools = site.projects | where: 'type', 'tool' | where: 'category', 'quantecon' | sort: 'order' -%}
-{%- assign companions = site.projects | where: 'type', 'companion' | sort: 'order' -%}
+{%- include software-projects.html -%}
 
 <div class="software-page">
   <div class="software-intro">
