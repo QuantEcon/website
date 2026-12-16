@@ -80,6 +80,8 @@ If a script stops with a `LoadError` (for minitest or mutex_m, say), `GEM_HOME` 
 
 `deploy.yml` builds `main` the same way on every push, without the checks, and deploys it to GitHub Pages. Netlify builds each pull request's deploy preview (`netlify.toml`). Dependabot opens weekly pull requests for the gems and the actions.
 
+`link-check.yml` builds the site as `deploy.yml` does every Sunday at 03:17 UTC, or when run by hand, and checks every link in `_site/` with lychee. It writes what it finds into one open issue titled "Broken links report", and closes that issue once no links are broken. Broken links don't fail the run, and it isn't a check on pull requests.
+
 ## Content
 
 To add something, copy the front matter of an existing file of the same kind. The layout that lists those files shows which fields render.
