@@ -29,7 +29,7 @@ redirect_from:
     <h3 class="title">{% if workshop.date_display %}{{ workshop.date_display }}{% else %}{{ workshop.date | date: "%B %Y" }}{% endif %}, {{ workshop.location }}</h3>
     <div class="workshop-details">
         <ul>
-            <li><span>Presenters:</span> {{ workshop.presenters }}</li>
+            {% if workshop.presenters %}<li><span>Presenters:</span> {{ workshop.presenters }}</li>{% endif %}
             <li>{% if workshop.repo_url %}<a href="{{ workshop.repo_url }}">{{ workshop.title }}</a>{% else %}{{ workshop.title }}{% endif %}</li>
         </ul>
         {% if workshop.description %}
@@ -61,7 +61,7 @@ redirect_from:
             <h3 class="title">{% if workshop.date_display %}{{ workshop.date_display }}{% else %}{{ workshop.date | date: "%B %Y" }}{% endif %}, {{ workshop.location }}</h3>
             <div class="workshop-details">
                 <ul>
-                    <li><span>Presenters:</span> {{ workshop.presenters }}</li>
+                    {% if workshop.presenters %}<li><span>Presenters:</span> {{ workshop.presenters }}</li>{% endif %}
                     <li>{% if workshop.repo_url %}<a href="{{ workshop.repo_url }}">{{ workshop.title }}</a>{% else %}{{ workshop.title }}{% endif %}</li>
                 </ul>
             </div>
