@@ -1,7 +1,7 @@
 ---
 title: "Computational Economics and the AI Revolution"
 location: "International University of Japan"
-date: "2025-06-01"
+date: "2025-06-02"
 year: 2025
 presenters: "John Stachurski"
 repo_url: "https://github.com/QuantEcon/comp_econ_ai_iuj"

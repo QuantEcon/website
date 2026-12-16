@@ -1,7 +1,7 @@
 ---
 title: "Computational Economics and AI"
 location: "Kyoto University"
-date: "2025-06-15"
+date: "2025-06-05"
 year: 2025
 presenters: "John Stachurski"
 repo_url: "https://github.com/QuantEcon/kyoto_2025"

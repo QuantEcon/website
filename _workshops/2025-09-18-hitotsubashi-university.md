@@ -1,7 +1,7 @@
 ---
 title: "Hitotsubashi Computational Economics Workshop"
 location: "Hitotsubashi University"
-date: "2025-09-01"
+date: "2025-09-18"
 year: 2025
 presenters: "John Stachurski"
 repo_url: "https://github.com/QuantEcon/hitotsubashi_workshop_2025"
