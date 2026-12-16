@@ -1,9 +1,13 @@
 ---
 name: Intermediate Quantitative Economics with Python
-description: This is one of a series of online texts on modern quantitative economics and programming with Python. This is the second text in the series, which focuses on introductory material.
+description: "A set of lectures on quantitative economic modeling, using Python."
 link: https://python.quantecon.org/
 image: project-python.png
 order: 3
 type: lecture
 lang: python
+translations:
+  - lang: "简体中文"
+    code: zh-Hans
+    url: https://quantecon.github.io/lecture-python.zh-cn/
 ---

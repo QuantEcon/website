@@ -7,5 +7,5 @@ image: deep-learning-thumb.png
 order: 1
 type: book
 category: community
-new: true
+new_until: "2027-02-20"
 ---

@@ -13,7 +13,7 @@ layout: default
       <a href="{{ lecture.link }}">
         <div class="d-flex align-items-start">
           <div class="flex-shrink-0 me-3">
-            <img src="/assets/img/projects/{{ lecture.image }}" alt="" style="width: 48px; border-radius: 6px;">
+            <img src="/assets/img/projects/{{ lecture.image }}" alt="" width="48" height="48" loading="lazy" decoding="async" style="width: 48px; height: auto; border-radius: 6px;">
           </div>
           <div>
             <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0 0 0.25rem 0; color: #283039;">
@@ -28,6 +28,11 @@ layout: default
           </div>
         </div>
       </a>
+      {% if lecture.translations %}
+      <p style="margin: 0.5rem 0 0 calc(48px + 1rem); font-size: 0.85rem; color: #666;">Also in:
+        {% for translation in lecture.translations %}<a href="{{ translation.url }}" lang="{{ translation.code }}" hreflang="{{ translation.code }}" dir="auto" style="color: var(--qe-link); text-decoration: underline;">{{ translation.lang }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}
+      </p>
+      {% endif %}
     </div>
   </div>
   {% endfor %}

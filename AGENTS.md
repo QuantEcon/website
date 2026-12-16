@@ -103,6 +103,8 @@ The navigation is in `_layouts/default.html`. Styles go in `assets/main.scss`, w
 
 `_layouts/default.html` adds a `js` class to `<html>` before first paint. Style states that need JavaScript, such as a collapsed list, under `.js`, and hide controls that need it under `html:not(.js)`: nothing then moves when scripts run, and without JavaScript everything shows. Have the script remove the class if it fails, or what it collapsed stays hidden. The `/activity/` filter and its "N changes" lists, and the `/news/` rail's filter and panel, work this way.
 
+A book's `new_until: "YYYY-MM-DD"` shows a NEW badge on `/books/` and the home page until that date: set it to six months after the book went online. The build compares it with the build's date in Sydney time, so the badge goes at the first build after that date, and nothing rebuilds the site when the date arrives. A lecture series' `translations` list (`lang`, the language's name in its own script; `code`, its language tag; `url`) adds an "Also in:" line to its card on `/lectures/`.
+
 ### News and Activity
 
 - **People write News; the reporter bot writes Activity, and never News.** README's "News and Activity" decides which stream an item belongs to and what belongs in neither. Promoting an Activity item to News is a person's decision.
