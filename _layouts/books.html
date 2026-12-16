@@ -5,6 +5,7 @@ layout: default
 {{ content }}
 
 {% assign all_books = site.projects | where: 'type', 'book' | sort: 'order' %}
+{% assign today = site.time | date: '%Y-%m-%d' %}
 
 <div class="row row-cols-1 row-cols-md-2 gy-4 gx-5">
   {% for project in all_books %}
@@ -18,13 +19,13 @@ layout: default
           </div>
           {% endif %}
           <div class="flex-shrink-0 me-3">
-            <img src="/assets/img/books/{{ project.image }}" alt="" style="width: 100px; border-radius: 4px;">
+            <img src="/assets/img/books/{{ project.image }}" alt="" width="100" loading="lazy" decoding="async" style="width: 100px; border-radius: 4px;">
           </div>
           <div>
             <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0 0 0.2rem 0; color: #283039;">
-              {{ project.name }}{% if project.new %} <span class="qe-badge qe-badge--new">NEW</span>{% endif %}
+              {% assign new_until = project.new_until | append: '' %}{{ project.name }}{% if new_until != '' and new_until > today %} <span class="qe-badge qe-badge--new">NEW</span>{% endif %}
             </h3>
-            {% if project.authors %}<p style="margin: 0 0 0.3rem 0; font-size: 0.85rem; color: #888;">{{ project.authors }}</p>{% endif %}
+            {% if project.authors %}<p style="margin: 0 0 0.3rem 0; font-size: 0.85rem; color: #6c757d;">{{ project.authors }}</p>{% endif %}
             <div style="font-size: 0.9rem; color: #666;">
               {{ project.description | markdownify }}
             </div>

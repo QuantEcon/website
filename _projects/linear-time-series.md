@@ -7,5 +7,5 @@ image: linear-time-series-thumb.png
 order: 5
 type: book
 category: community
-new: true
+new_until: "2027-02-24"
 ---

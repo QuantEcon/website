@@ -1,9 +1,9 @@
 ---
 name: "Dynamic Programming, Volume II: General States"
 authors: "Thomas J. Sargent and John Stachurski"
-description: "Volume II extends the finite state framework to general state spaces, covering abstract dynamic programs, stochastic discounting, valuation, recursive decision processes, and continuous time."
+description: "Extends the theory to general state spaces: abstract decision processes, ADPs on pospace and on Banach space, ADP transformations, linear decision processes, recursive decision processes, additional applications, and approximation and learning. Forthcoming from Cambridge University Press, 2027."
 link: https://dp.quantecon.org
-image: dp-image.png
+image: dp-image.jpg
 order: 4
 type: book
 category: quantecon

@@ -1,0 +1,29 @@
+{%- comment -%}
+  A card on /software/ for one _projects/ file, passed as `project`. The whole
+  card links to `link`; external links open in a new tab. It shows `icon` (a
+  Bootstrap Icons name) or else `image` (in assets/img/projects/), `status` as
+  a label, and `install` as a command.
+{%- endcomment -%}
+{%- assign p = include.project -%}
+<div class="col">
+  <div class="qe-card software-card">
+    <a href="{{ p.link }}"{% if p.link contains '://' %} target="_blank" rel="noopener noreferrer"{% endif %}>
+      <div class="d-flex align-items-start">
+        <div class="flex-shrink-0 me-3">
+          {%- if p.icon %}
+          <i class="bi bi-{{ p.icon }} software-icon" aria-hidden="true"></i>
+          {%- else %}
+          <img src="/assets/img/projects/{{ p.image }}" alt="" class="software-logo">
+          {%- endif %}
+        </div>
+        <div class="software-card-body">
+          <h3 class="software-card-title">{{ p.name | escape }}{% if p.status %} <span class="software-status software-status--{{ p.status }}">{{ p.status | capitalize }}</span>{% endif %}</h3>
+          <div class="software-desc">{{ p.description | markdownify }}</div>
+          {%- if p.install %}
+          <code class="software-install-inline">{{ p.install | escape }}</code>
+          {%- endif %}
+        </div>
+      </div>
+    </a>
+  </div>
+</div>

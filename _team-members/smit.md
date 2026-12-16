@@ -6,4 +6,4 @@ link: https://github.com/Smit-create
 role: "QuantEcon Ambassador"
 tag: "Lead Developer"
 ---
-Smit Lunagariya is a QuantEcon Ambassador and works as an engineer at Google. Smit's interests lie in High-performance computing, compilers, and open source scientific computing.
+Smit Lunagariya is a QuantEcon Ambassador and works as an engineer at Google. Smit's interests lie in high-performance computing, compilers, and open source scientific computing.

@@ -2,7 +2,7 @@
 layout: post
 title: "New Lecture on First-Price and Second-Price Auctions"
 author: Natasha Watkins
-excerpt: A new Python lecture on first- and second-price sealed-bid auctions sealed-bid auctions of a single good has been added
+excerpt: A new Python lecture on first- and second-price sealed-bid auctions of a single good has been added.
 tag: [lectures]
 ---
 

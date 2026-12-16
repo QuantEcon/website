@@ -1,0 +1,8 @@
+# Activity data: see "News and Activity" in README.md for the schema.
+# Written by the Activity feed for 2026-12-11.
+
+- date: 2026-12-11
+  type: release
+  project: MatrixEquationsAD.jl
+  version: v0.1.1
+  url: https://github.com/QuantEcon/MatrixEquationsAD.jl/releases/tag/v0.1.1

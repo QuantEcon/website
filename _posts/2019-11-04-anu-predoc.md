@@ -12,7 +12,7 @@ The QuantEcon Early Career Researcher in Computational Economics will support de
 
 Under the broad direction of Principal Investigator the Early Career Researcher will:
 
-1. Assist in the development of lectures at [http://lectures.quantecon.org/](http://lectures.quantecon.org/)
+1. Assist in the development of the [QuantEcon lectures](/lectures/)
 1. Assist in development of QuantEcon code libraries
 1. Provide day to day assistance to QuantEcon team members
 1. Outreach to community including possible travel in support of QuantEcon workshops
@@ -36,7 +36,6 @@ This position is a 1 Year fixed term contract.
 **Application Process:** 
 
 Applications can be submitted to ANU Recruit.
-This page will be updated with a submission link once applications are open.
 If you are interested in this position please email your CV to [QuantEcon](mailto:admin@quantecon.org) as an expression of interest.
 
 **Applications Close:** 12th January 2020

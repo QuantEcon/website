@@ -7,5 +7,5 @@ image: emet-cover.png
 order: 8
 type: book
 category: quantecon
-new: true
+new_until: "2027-05-10"
 ---

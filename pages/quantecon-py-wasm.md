@@ -1,13 +1,13 @@
 ---
-title: "QuantEcon.py"
+title: "QuantEcon.py-wasm"
 permalink: /quantecon-py-wasm/
 menu_item: false
 ---
 # QuantEcon.py-wasm
 
-A high performance, open source Python code library for economics
+A pure-Python build of [QuantEcon.py](/quantecon-py/) for WebAssembly environments such as JupyterLite and Pyodide. Anything that works with `quantecon_wasm` is expected to work with `quantecon`, so where performance matters, use the original [QuantEcon.py](/quantecon-py/) package.
 
-    from quantecon.markov import DiscreteDP
+    from quantecon_wasm.markov import DiscreteDP
     aiyagari_ddp = DiscreteDP(R, Q, beta)
     results = aiyagari_ddp.solve(method='policy_iteration')
 
@@ -32,15 +32,13 @@ A high performance, open source Python code library for economics
 
 ## Installation
 
-Before installing `quantecon` we recommend you install the [Anaconda](https://www.anaconda.com/download/) Python distribution, which includes a full suite of scientific python tools.
-
-Next you can install quantecon by opening a terminal prompt and typing
+Install it from [PyPI](https://pypi.org/project/quantecon_wasm/) by opening a terminal prompt and typing
 
     pip install quantecon_wasm
 
 ## Usage
 
-Once `quantecon` has been installed you should be able to import it as follows:
+Once `quantecon_wasm` has been installed you should be able to import it as follows:
 
     import quantecon_wasm as qe
 
@@ -48,7 +46,10 @@ You can check the version by running
 
     print(qe.__version__)
 
-If your version is below what’s available on [PyPI](https://pypi.python.org/pypi/quantecon/) then it is time to upgrade. This can be done by running
+If your version is below what’s available on [PyPI](https://pypi.org/project/quantecon_wasm/) then it is time to upgrade. This can be done by running
 
     pip install --upgrade quantecon_wasm
 
+## Contributing
+
+QuantEcon.py-wasm mirrors [QuantEcon.py](https://github.com/QuantEcon/QuantEcon.py), so the [QuantEcon.py contributing guide](https://quanteconpy.readthedocs.io/en/latest/contributing.html) applies.

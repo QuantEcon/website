@@ -13,7 +13,7 @@ layout: default
           <a href="/lectures/" class="qe-btn qe-btn--outline">Lectures</a>
           <a href="/workshops/" class="qe-btn qe-btn--outline">Workshops</a>
           <a href="/books/" class="qe-btn qe-btn--outline">Books</a>
-          <a href="/code/" class="qe-btn qe-btn--outline">Code</a>
+          <a href="/software/" class="qe-btn qe-btn--outline">Software</a>
         </div>
       </div>
     </div>
@@ -24,31 +24,46 @@ layout: default
 <main id="main">
 
   <!-- ======= Metrics Bar ======= -->
+  {%- comment -%}
+    Counted at build time: the lecture series, every book on /books/, the
+    workshops dated up to the build day, and every project on /software/.
+  {%- endcomment -%}
+  {%- assign books = site.projects | where: 'type', 'book' -%}
+  {%- assign build_day = site.time | date: '%Y-%m-%d' -%}
+  {%- assign workshops_delivered = 0 -%}
+  {%- for workshop in site.workshops -%}
+    {%- assign workshop_day = workshop.date | date: '%Y-%m-%d' -%}
+    {%- if workshop_day <= build_day -%}
+      {%- assign workshops_delivered = workshops_delivered | plus: 1 -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- include software-projects.html -%}
+  {%- assign software_projects = core.size | plus: tools.size | plus: community.size | plus: companions.size %}
   <section class="qe-metrics">
     <div class="container">
       <div class="row row-cols-2 row-cols-md-4 g-4">
         <div class="col">
           <div class="metric">
-            <div class="number">8</div>
+            <div class="number">{{ site.lectures.size }}</div>
             <div class="label">Lecture Series</div>
           </div>
         </div>
         <div class="col">
           <div class="metric">
-            <div class="number">5+</div>
+            <div class="number">{{ books.size }}</div>
             <div class="label">Books &amp; Textbooks</div>
           </div>
         </div>
         <div class="col">
           <div class="metric">
-            <div class="number">30+</div>
+            <div class="number">{{ workshops_delivered }}</div>
             <div class="label">Workshops Delivered</div>
           </div>
         </div>
         <div class="col">
           <div class="metric">
-            <div class="number">2</div>
-            <div class="label">Code Libraries</div>
+            <div class="number">{{ software_projects }}</div>
+            <div class="label">Software Projects</div>
           </div>
         </div>
       </div>
@@ -82,7 +97,7 @@ layout: default
             <a href="{{ lecture.link }}">
               <div class="d-flex align-items-start">
                 <div class="flex-shrink-0 me-3">
-                  <img src="/assets/img/projects/{{ lecture.image }}" alt="" style="width: 48px; border-radius: 6px;">
+                  <img src="/assets/img/projects/{{ lecture.image }}" alt="" width="48" height="48" loading="lazy" decoding="async" style="width: 48px; height: auto; border-radius: 6px;">
                 </div>
                 <div>
                   <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0 0 0.25rem 0; color: #283039;">
@@ -119,15 +134,15 @@ layout: default
             <a href="{{ book.link }}" target="_blank" rel="noopener noreferrer">
               <div class="d-flex align-items-start">
                 <div class="flex-shrink-0 me-3">
-                  <img src="/assets/img/books/{{ book.image }}" alt="" style="width: 80px; border-radius: 4px;">
+                  <img src="/assets/img/books/{{ book.image }}" alt="" width="80" loading="lazy" decoding="async" style="width: 80px; border-radius: 4px;">
                 </div>
                 <div>
                   <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0 0 0.2rem 0; color: #283039;">
                     {{ book.name }}
-                    {% if book.new %}<span class="qe-badge qe-badge--new">NEW</span>{% endif %}
+                    {% assign today = site.time | date: '%Y-%m-%d' %}{% assign new_until = book.new_until | append: '' %}{% if new_until != '' and new_until > today %}<span class="qe-badge qe-badge--new">NEW</span>{% endif %}
                   </h3>
-                  {% if book.authors %}<p style="margin: 0 0 0.3rem 0; font-size: 0.8rem; color: #888;">{{ book.authors }}</p>{% endif %}
-                  <p style="margin: 0; font-size: 0.9rem; color: #666;">{{ book.description }}</p>
+                  {% if book.authors %}<p style="margin: 0 0 0.3rem 0; font-size: 0.8rem; color: #6c757d;">{{ book.authors }}</p>{% endif %}
+                  <p style="margin: 0; font-size: 0.9rem; color: #666;">{{ book.description | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
                 </div>
               </div>
             </a>
@@ -151,7 +166,7 @@ layout: default
           <a href="mailto:contact@quantecon.org" class="qe-btn qe-btn--primary mt-2">Contact us</a>
         </div>
         <div class="col-md-6 offset-md-1 mt-4 mt-md-0">
-          <h3 style="font-size: 1rem; text-transform: uppercase; font-weight: 700; color: #888; margin-bottom: 1rem;">Recent Workshops</h3>
+          <h3 style="font-size: 1rem; text-transform: uppercase; font-weight: 700; color: #6c757d; margin-bottom: 1rem;">Recent Workshops</h3>
           {% assign recent_workshops = site.workshops | sort: "date" | reverse %}
           <ul class="list-unstyled">
             {% for workshop in recent_workshops limit:5 %}
@@ -175,14 +190,14 @@ layout: default
       <div class="row row-cols-1 row-cols-md-3 g-4">
         <div class="col">
           <div class="qe-card">
-            <a href="/code/">
+            <a href="/software/">
               <div class="d-flex align-items-start">
                 <div class="flex-shrink-0 me-3">
                   <i class="bi bi-code-square" style="font-size: 2rem; color: #306998;"></i>
                 </div>
                 <div>
-                  <h3 style="font-size: 1.1rem; font-weight: 700; color: #283039; margin-bottom: 0.5rem;">Code Libraries</h3>
-                  <p style="margin: 0; font-size: 0.9rem; color: #666;">High-performance open source code libraries for quantitative economics in Python and Julia.</p>
+                  <h3 style="font-size: 1.1rem; font-weight: 700; color: #283039; margin-bottom: 0.5rem;">Software</h3>
+                  <p style="margin: 0; font-size: 0.9rem; color: #666;">Open source libraries for quantitative economics in Python and Julia, and tools for publishing computational lectures and books.</p>
                 </div>
               </div>
             </a>

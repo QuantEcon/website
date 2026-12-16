@@ -69,33 +69,140 @@
   }
 
   /**
-   * Mobile nav toggle
+   * Navigation: the mobile menu button and the dropdown buttons
    */
+  const navbar = select('#navbar')
   const navToggle = select('.mobile-nav-toggle')
-  if (navToggle) {
-    navToggle.addEventListener('click', function(e) {
-      select('#navbar').classList.toggle('navbar-mobile')
-      this.classList.toggle('bi-list')
-      this.classList.toggle('bi-x')
+  const dropdownToggles = select('.navbar .dropdown > .dropdown-toggle', true)
+  const isMobileNav = () => !!navbar && navbar.classList.contains('navbar-mobile')
+  const setExpanded = (toggle, open) => toggle.setAttribute('aria-expanded', open ? 'true' : 'false')
+
+  // The mobile menu lists every submenu open; on wider screens they start closed
+  const setMobileNav = (open) => {
+    navbar.classList.toggle('navbar-mobile', open)
+    const icon = navToggle.querySelector('i')
+    if (icon) {
+      icon.classList.toggle('bi-list', !open)
+      icon.classList.toggle('bi-x', open)
+    }
+    setExpanded(navToggle, open)
+    navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu')
+    dropdownToggles.forEach(toggle => setExpanded(toggle, open))
+  }
+
+  if (navbar && navToggle) {
+    navToggle.addEventListener('click', () => {
+      const open = !isMobileNav()
+      setMobileNav(open)
+      // Start keyboard focus on the menu's first link, not on the button after it
+      if (open) {
+        const first = select('#navbar > ul a[href], #navbar > ul button', true).find(el => el.offsetParent !== null)
+        if (first) first.focus()
+      }
+    })
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isMobileNav()) {
+        setMobileNav(false)
+        navToggle.focus()
+      }
+    })
+    // The open menu covers the page, so focus that moves out of it closes it
+    navbar.addEventListener('focusout', (e) => {
+      if (isMobileNav() && e.relatedTarget && !navbar.contains(e.relatedTarget)) setMobileNav(false)
     })
   }
 
-  /**
-   * Mobile nav dropdowns activate
-   */
-  select('.navbar .dropdown > .dropdown-toggle', true).forEach(el => {
-    el.addEventListener('click', function(e) {
-      if (select('#navbar').classList.contains('navbar-mobile')) {
-        e.preventDefault()
-        this.nextElementSibling.classList.toggle('dropdown-active')
+  // Each dropdown button opens and closes its menu at every width; aria-expanded
+  // carries the state, and the CSS shows a desktop menu while it is "true"
+  dropdownToggles.forEach((toggle, i) => {
+    const item = toggle.parentElement
+    const menu = toggle.nextElementSibling
+    setExpanded(toggle, false)
+    toggle.querySelectorAll('i').forEach(icon => icon.setAttribute('aria-hidden', 'true'))
+    if (menu) {
+      if (!menu.id) menu.id = 'nav-submenu-' + (i + 1)
+      toggle.setAttribute('aria-controls', menu.id)
+    }
+    toggle.addEventListener('click', (e) => {
+      e.preventDefault()
+      // A mouse click on a menu that hover has just opened keeps it open
+      const keepOpen = item.dataset.hoverOpen === 'true' && e.detail !== 0
+      delete item.dataset.hoverOpen
+      const open = keepOpen || toggle.getAttribute('aria-expanded') !== 'true'
+      if (open && !isMobileNav()) {
+        dropdownToggles.forEach(other => { if (other !== toggle) setExpanded(other, false) })
       }
+      setExpanded(toggle, open)
+    })
+    // Hover opens a desktop menu through the same state, so aria-expanded always
+    // matches what is shown. Only pointerenter opens it: after Escape or a click
+    // closes it, it stays closed until the pointer leaves and comes back.
+    item.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse' || isMobileNav() || toggle.getAttribute('aria-expanded') === 'true') return
+      dropdownToggles.forEach(other => { if (other !== toggle) setExpanded(other, false) })
+      setExpanded(toggle, true)
+      item.dataset.hoverOpen = 'true'
+    })
+    item.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'mouse' || isMobileNav()) return
+      delete item.dataset.hoverOpen
+      setExpanded(toggle, false)
+    })
+    item.addEventListener('focusout', (e) => {
+      if (!isMobileNav() && !item.contains(e.relatedTarget)) setExpanded(toggle, false)
+    })
+  })
+
+  // Escape closes an open desktop menu wherever focus is, including one that
+  // hover opened, and returns focus to its button if focus was in the menu
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || isMobileNav()) return
+    dropdownToggles.forEach(toggle => {
+      if (toggle.getAttribute('aria-expanded') !== 'true') return
+      const item = toggle.parentElement
+      delete item.dataset.hoverOpen
+      setExpanded(toggle, false)
+      if (item.contains(document.activeElement)) toggle.focus()
+    })
+  })
+
+  // From here on, main.js shows and hides the desktop menus, not CSS :hover
+  if (navbar) navbar.classList.add('nav-enhanced')
+
+  // A click elsewhere closes an open desktop menu
+  document.addEventListener('click', (e) => {
+    if (isMobileNav()) return
+    dropdownToggles.forEach(toggle => {
+      if (!toggle.parentElement.contains(e.target)) setExpanded(toggle, false)
     })
   })
 
   /**
+   * Skip link: move keyboard focus to the main content, not just the scroll position
+   */
+  const skipLink = select('.skip-link')
+  if (skipLink) {
+    skipLink.addEventListener('click', () => {
+      const main = select('#main')
+      if (main) {
+        main.setAttribute('tabindex', '-1')
+        main.focus()
+      }
+    })
+  }
+
+  /**
+   * News cards collapse with Bootstrap's script; if it didn't load, show them
+   * open, with plain-text titles in place of buttons that would do nothing
+   */
+  if (!(window.bootstrap && window.bootstrap.Collapse)) {
+    select('.news-cards', true).forEach(el => el.classList.add('news-cards--static'))
+  }
+
+  /**
    * Smooth scroll for anchor links
    */
-  select('a[href^="#"]', true).forEach(el => {
+  select('a[href^="#"]:not(.skip-link)', true).forEach(el => {
     el.addEventListener('click', function(e) {
       if (!this.hash || this.hash === '#') return
       const target = select(this.hash)

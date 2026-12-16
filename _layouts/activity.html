@@ -6,8 +6,8 @@ layout: default
   _plugins/activity_generator.rb documents it): months, newest first, each holding its days,
   each holding that day's rows in the view's order. Month and day ids are the anchors that
   other pages link to. Nothing in the view is escaped: the includes in _includes/activity/
-  escape every field. mathjax_ignore stops MathJax, which loads on every page, from
-  typesetting a "$" in a summary.
+  escape every field. mathjax_ignore stops MathJax, should this page ever load it (front matter
+  mathjax: true), from typesetting a "$" in a summary.
 
   Without JavaScript the filter and the "N changes" toggles are hidden, and every row and PR
   link shows. With it, CSS keyed on the js class that _layouts/default.html sets before first

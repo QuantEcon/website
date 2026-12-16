@@ -1,7 +1,7 @@
 ---
 name: Continuous Time Markov Chains
-description: These lectures provides a short introduction to continuous time Markov chains.
-link: https://continuous-time-mcs.quantecon.org/intro.html
+description: "A short introduction to continuous time Markov chains, combining mathematical ideas with Python code."
+link: https://continuous-time-mcs.quantecon.org/
 image: project-python.png
 order: 6
 type: lecture

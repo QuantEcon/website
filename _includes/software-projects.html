@@ -1,0 +1,14 @@
+{%- comment -%}
+  Sorts the _projects/ files that /software/ shows into its four sections,
+  each in `order`: QuantEcon's own libraries (type: code, category:
+  quantecon), tools (type: tool, category: quantecon), community libraries
+  (type: code, category: community) and companion packages (type:
+  companion). It sets `core`, `tools`, `community` and `companions` for the
+  page that includes it: _layouts/software.html lists them, and the home
+  page's metrics bar counts them.
+{%- endcomment -%}
+{%- assign libraries = site.projects | where: 'type', 'code' -%}
+{%- assign core = libraries | where: 'category', 'quantecon' | sort: 'order' -%}
+{%- assign community = libraries | where: 'category', 'community' | sort: 'order' -%}
+{%- assign tools = site.projects | where: 'type', 'tool' | where: 'category', 'quantecon' | sort: 'order' -%}
+{%- assign companions = site.projects | where: 'type', 'companion' | sort: 'order' -%}

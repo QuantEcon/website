@@ -17,10 +17,10 @@ layout: default
 				{% for team-member in team-members %}
 				<div class="col-lg-6 team-item">
 					<div class="member d-flex align-items-start">
-						<div class="pic"><img src="{{ team-member.image }}" class="img-fluid" alt=""></div>
+						<div class="pic"><img src="{{ team-member.image }}" class="img-fluid" alt="" width="80" height="80" loading="lazy" decoding="async" style="height: auto;"></div>
 						<div class="member-info">
 							<h3><a href="{{ team-member.link }}">{{ team-member.name }}</a>{% if team-member.tag %} <span class="type">{{ team-member.tag }}</span>{% endif %}</h3>
-							<p>{{ team-member.content }}</p>
+							<div class="member-bio">{{ team-member.content }}</div>
 						</div>
 					</div>
 				</div>
@@ -34,10 +34,10 @@ layout: default
 				{% for team-member in team-members %}
 				<div class="col-lg-6 team-item">
 					<div class="member d-flex align-items-start">
-						<div class="pic"><img src="{{ team-member.image }}" class="img-fluid" alt=""></div>
+						<div class="pic"><img src="{{ team-member.image }}" class="img-fluid" alt="" width="80" height="80" loading="lazy" decoding="async" style="height: auto;"></div>
 						<div class="member-info">
 							<h3><a href="{{ team-member.link }}">{{ team-member.name }}</a>{% if team-member.tag %} <span class="type">{{ team-member.tag }}</span>{% endif %}</h3>
-							<p>{{ team-member.content }}</p>
+							<div class="member-bio">{{ team-member.content }}</div>
 						</div>
 					</div>
 				</div>
@@ -51,10 +51,10 @@ layout: default
 				{% for team-member in team-members %}
 				<div class="col-lg-6 team-item">
 					<div class="member d-flex align-items-start">
-						<div class="pic"><img src="{{ team-member.image }}" class="img-fluid" alt=""></div>
+						<div class="pic"><img src="{{ team-member.image }}" class="img-fluid" alt="" width="80" height="80" loading="lazy" decoding="async" style="height: auto;"></div>
 						<div class="member-info">
 							<h3><a href="{{ team-member.link }}">{{ team-member.name }}</a>{% if team-member.tag %} <span class="type">{{ team-member.tag }}</span>{% endif %}</h3>
-							<p>{{ team-member.content }}</p>
+							<div class="member-bio">{{ team-member.content }}</div>
 						</div>
 					</div>
 				</div>
@@ -70,11 +70,11 @@ layout: default
 				{% for team-member in team-members %}
 				<div class="col-lg-6 team-item">
 					<div class="member d-flex align-items-start">
-						<div class="pic"><img src="{{ team-member.image }}" class="img-fluid" alt=""></div>
+						<div class="pic"><img src="{{ team-member.image }}" class="img-fluid" alt="" width="80" height="80" loading="lazy" decoding="async" style="height: auto;"></div>
 						<div class="member-info">
 							{% assign badge = team-member.tag | default: 'Research Assistant' %}
 							<h3><a href="{{ team-member.link }}">{{ team-member.name }}</a> <span class="type">{{ badge }}</span></h3>
-							<p>{{ team-member.content }}</p>
+							<div class="member-bio">{{ team-member.content }}</div>
 						</div>
 					</div>
 				</div>
@@ -88,10 +88,10 @@ layout: default
 				{% for team-member in team-members %}
 				<div class="col-lg-6 team-item">
 					<div class="member d-flex align-items-start">
-						<div class="pic"><img src="{{ team-member.image }}" class="img-fluid" alt=""></div>
+						<div class="pic"><img src="{{ team-member.image }}" class="img-fluid" alt="" width="80" height="80" loading="lazy" decoding="async" style="height: auto;"></div>
 						<div class="member-info">
 							<h3><a href="{{ team-member.link }}">{{ team-member.name }}</a> <span class="type">{{ team-member.translator }}</span></h3>
-							<p>{{ team-member.content }}</p>
+							<div class="member-bio">{{ team-member.content }}</div>
 						</div>
 					</div>
 				</div>
@@ -105,10 +105,10 @@ layout: default
 				{% for team-member in team-members %}
 				<div class="col-lg-6 team-item">
 					<div class="member d-flex align-items-start">
-						<div class="pic"><img src="{{ team-member.image }}" class="img-fluid" alt=""></div>
+						<div class="pic"><img src="{{ team-member.image }}" class="img-fluid" alt="" width="80" height="80" loading="lazy" decoding="async" style="height: auto;"></div>
 						<div class="member-info">
 							<h3><a href="{{ team-member.link }}">{{ team-member.name }}</a>{% if team-member.tag %} <span class="type">{{ team-member.tag }}</span>{% endif %}</h3>
-							<p>{{ team-member.content }}</p>
+							<div class="member-bio">{{ team-member.content }}</div>
 						</div>
 					</div>
 				</div>
@@ -122,10 +122,10 @@ layout: default
 				{% for team-member in team-members %}
 				<div class="col-lg-6 team-item">
 					<div class="member d-flex align-items-start">
-						<div class="pic"><img src="{{ team-member.image }}" class="img-fluid" alt=""></div>
+						<div class="pic"><img src="{{ team-member.image }}" class="img-fluid" alt="" width="80" height="80" loading="lazy" decoding="async" style="height: auto;"></div>
 						<div class="member-info">
 							<h3><a href="{{ team-member.link }}">{{ team-member.name }}</a>{% if team-member.tag %} <span class="type">{{ team-member.tag }}</span>{% endif %}</h3>
-							<p>{{ team-member.content }}</p>
+							<div class="member-bio">{{ team-member.content }}</div>
 						</div>
 					</div>
 				</div>
@@ -143,10 +143,10 @@ layout: default
 				{% for team-member in team-members %}
 				<div class="col-lg-6 team-item">
 					<div class="member d-flex align-items-start">
-						<div class="pic"><img src="{{ team-member.image }}" class="img-fluid" alt=""></div>
+						<div class="pic"><img src="{{ team-member.image }}" class="img-fluid" alt="" width="80" height="80" loading="lazy" decoding="async" style="height: auto;"></div>
 						<div class="member-info">
 							<h3><a href="{{ team-member.link }}">{{ team-member.name }}</a>{% if team-member.tag %} <span class="type">{{ team-member.tag }}</span>{% endif %}</h3>
-							<p>{{ team-member.content }}</p>
+							<div class="member-bio">{{ team-member.content }}</div>
 						</div>
 					</div>
 				</div>
@@ -160,10 +160,10 @@ layout: default
 				{% for team-member in team-members %}
 				<div class="col-lg-6 team-item">
 					<div class="member d-flex align-items-start">
-						<div class="pic"><img src="{{ team-member.image }}" class="img-fluid" alt=""></div>
+						<div class="pic"><img src="{{ team-member.image }}" class="img-fluid" alt="" width="80" height="80" loading="lazy" decoding="async" style="height: auto;"></div>
 						<div class="member-info">
 							<h3><a href="{{ team-member.link }}">{{ team-member.name }}</a>{% if team-member.tag %} <span class="type">{{ team-member.tag }}</span>{% endif %}</h3>
-							<p>{{ team-member.content }}</p>
+							<div class="member-bio">{{ team-member.content }}</div>
 						</div>
 					</div>
 				</div>

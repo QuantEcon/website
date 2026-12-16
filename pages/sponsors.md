@@ -4,9 +4,11 @@ permalink: /sponsors/
 menu_item: false
 ---
 
-# Current Sponsors
+# Sponsors
 
-<section id="sponsors" class="sponsors section-bg">
+## Current Sponsors
+
+<section id="current-sponsors" class="sponsors section-bg">
 
     <div class="container">
 
@@ -26,10 +28,10 @@ menu_item: false
 <br>
 <br>
 
-# Past Sponsors
+## Past Sponsors
 
   <!-- Past Sponsors -->
-  <section id="sponsors" class="sponsors section-bg">
+  <section id="past-sponsors" class="sponsors section-bg">
 
     <div class="container">
 
@@ -41,7 +43,7 @@ menu_item: false
                 alt="Sponsored by the Alfred P. Sloan Foundation"></a></p>
         </div>
         <div class="col-md-5 mt-5 mt-md-0">
-          <p class="m-0"><a href="https://schmidtfutures.com/">
+          <p class="m-0"><a href="https://www.schmidtsciences.org/">
               <img src="/assets/img/schmidt-logo.svg" alt="Schmidt Futures logo" width="400"></a></p>
         </div>
 
