@@ -313,10 +313,10 @@ class CheckFrontMatterTest < Minitest::Test
   end
 
   def test_a_known_file_still_fails_its_other_rules
-    known = "_projects/jupyter-book.md"
-    assert_passes(known => front_matter("name" => "Jupyter Book", "type" => "tool"))
+    known = "_projects/workshops.md"
+    assert_passes(known => front_matter("name" => "Workshops", "type" => "resource"))
     # A book without an order isn't what this file is excused for.
-    assert_fails({ known => front_matter("name" => "Jupyter Book", "type" => "book") }, known, "has no order")
+    assert_fails({ known => front_matter("name" => "Workshops", "type" => "book") }, known, "has no order")
   end
 
   def test_a_known_post_without_an_author_still_needs_its_other_fields

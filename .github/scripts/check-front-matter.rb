@@ -43,7 +43,6 @@ POST_FIELDS = %w[title author excerpt].freeze
 KNOWN = {
   "_team-members/natasha.md" =>
     ["role", "its role, \"QuantEcon Early Career Researchers\", is no section of _layouts/team.html, so /team/ doesn't show this member"],
-  "_projects/jupyter-book.md" => ["type", "no layout or page lists projects of type \"tool\", so no page shows it"],
   "_projects/workshops.md" => ["type", "no layout or page lists projects of type \"resource\", so no page shows it"],
   "_posts/2019-04-11-run-quantecon-lectures-with-google-colab.md" =>
     ["front matter", "its front matter never closes (line 5 runs the excerpt, the tag and the closing --- together, joined by " \
