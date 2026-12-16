@@ -4,9 +4,11 @@ permalink: /sponsors/
 menu_item: false
 ---
 
-# Current Sponsors
+# Sponsors
 
-<section id="sponsors" class="sponsors section-bg">
+## Current Sponsors
+
+<section id="current-sponsors" class="sponsors section-bg">
 
     <div class="container">
 
@@ -26,10 +28,10 @@ menu_item: false
 <br>
 <br>
 
-# Past Sponsors
+## Past Sponsors
 
   <!-- Past Sponsors -->
-  <section id="sponsors" class="sponsors section-bg">
+  <section id="past-sponsors" class="sponsors section-bg">
 
     <div class="container">
 

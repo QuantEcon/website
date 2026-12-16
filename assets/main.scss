@@ -125,6 +125,33 @@ img {
 }
 
 /*--------------------------------------------------------------
+# Skip link: off screen until it has keyboard focus
+--------------------------------------------------------------*/
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 10000;
+  padding: 0.5rem 1rem;
+  background: #fff;
+  color: $color-link;
+  font-weight: 600;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  transform: translateY(-200%);
+  &:focus {
+    transform: none;
+    outline: 2px solid $color-link;
+    outline-offset: 2px;
+  }
+}
+
+// The skip link focuses <main> from main.js; a ring around the whole page isn't useful
+#main:focus {
+  outline: none;
+}
+
+/*--------------------------------------------------------------
 # Header
 --------------------------------------------------------------*/
 #header {
@@ -318,12 +345,23 @@ img {
         color: $color-link;
       }
     }
-    &:hover>ul {
+    // main.js opens a menu, on a click or on hover, by setting its button's
+    // aria-expanded, so the menu is shown exactly when the button says it is
+    &>.dropdown-toggle[aria-expanded="true"]+ul {
       opacity: 1;
       top: 100%;
       visibility: visible;
     }
   }
+}
+
+// Until main.js marks the navbar .nav-enhanced, or if it never loads, hover and
+// keyboard focus open a menu
+.navbar:not(.nav-enhanced) .dropdown:hover>ul,
+.navbar:not(.nav-enhanced) .dropdown:focus-within>ul {
+  opacity: 1;
+  top: 100%;
+  visibility: visible;
 }
 
 @media (max-width: 1366px) {
@@ -345,6 +383,14 @@ img {
   display: none;
   line-height: 0;
   transition: 0.5s;
+  padding: 0;
+  background: none;
+  border: 0;
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
 }
 
 @media (max-width: 991px) {
@@ -412,6 +458,14 @@ img {
     background: none;
     border: none;
     cursor: pointer;
+    // The header's white hover colour and focus ring would vanish on the white menu
+    &:hover {
+      color: $color-link;
+    }
+    &:focus-visible {
+      outline-color: $color-link;
+      outline-offset: -2px;
+    }
   }
   a:hover:before,
   li:hover>a:before,
@@ -451,6 +505,10 @@ img {
     }
     &>.dropdown-active {
       display: block;
+    }
+    // A submenu the visitor has closed with its button
+    &>.dropdown-toggle[aria-expanded="false"]+ul {
+      display: none;
     }
   }
 }
@@ -666,7 +724,7 @@ img {
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: #999;
+    color: #6c757d;
   }
   .sponsor-logo {
     max-width: 360px;
@@ -678,7 +736,7 @@ img {
   }
   .sponsor-more {
     font-size: 0.8rem;
-    color: #999;
+    color: #6c757d;
     &:hover { color: $color-link; }
   }
 }
@@ -1399,38 +1457,73 @@ section {
   }
 }
 
+// The header holds the date, the title and the excerpt. The title's button
+// stretches over the whole header with ::after, so the header still opens the
+// card on a click anywhere, while the heading stays a heading.
 .news-card-header {
   display: block;
-  width: 100%;
   padding: 1.25rem 3rem 1.25rem 1.5rem;
-  cursor: pointer;
   position: relative;
+}
+
+.news-card-button {
+  padding: 0;
   background: none;
   border: none;
   text-align: left;
   font: inherit;
   color: inherit;
+  cursor: pointer;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
   &[aria-expanded="true"] {
     .news-card-toggle i {
       transform: rotate(180deg);
     }
   }
   // .news-card has overflow: hidden, which clips an outline drawn outside the
-  // button. Draw the ring inside the button by default...
+  // header. Draw the ring inside the header by default...
   &:focus-visible {
-    outline: 2px solid $color-link;
-    outline-offset: -4px;
+    outline: none;
+    &::after {
+      outline: 2px solid $color-link;
+      outline-offset: -4px;
+    }
   }
 }
 
 // ...and, where :has() is supported, around the whole card instead. Browsers
 // without :has() drop both rules and keep the inset ring above.
-.news-card:has(> .news-card-header:focus-visible) {
+.news-card:has(.news-card-button:focus-visible) {
   outline: 2px solid $color-link;
   outline-offset: 2px;
 }
-.news-card:has(> .news-card-header:focus-visible) > .news-card-header:focus-visible {
+.news-card:has(.news-card-button:focus-visible) .news-card-button:focus-visible::after {
   outline: none;
+}
+
+// The title as plain text, for when the cards can't collapse
+.news-card-title-text {
+  display: none;
+}
+
+// Without JavaScript, or when Bootstrap's collapse script didn't load (main.js
+// then adds .news-cards--static), every card is open and its title is plain
+// text, so there is no button that does nothing
+html:not(.js) .news-cards,
+.news-cards.news-cards--static {
+  .collapse {
+    display: block;
+  }
+  .news-card-button {
+    display: none;
+  }
+  .news-card-title-text {
+    display: inline;
+  }
 }
 
 .news-card-date {
@@ -1487,6 +1580,11 @@ section {
   font-size: 0.8rem;
   color: #666;
   margin-top: 1rem;
+}
+
+.news-card-permalink {
+  margin: 1rem 0 0;
+  font-weight: 600;
 }
 
 /* News archive (older posts) */
@@ -2236,7 +2334,7 @@ html:not(.js) .activity-changes__toggle {
   gap: 0.5rem;
   time {
     font-size: 0.85rem;
-    color: #888;
+    color: #6c757d;
     text-transform: uppercase;
     letter-spacing: 0.03em;
   }
@@ -2244,7 +2342,7 @@ html:not(.js) .activity-changes__toggle {
 
 .post-author {
   font-size: 0.9rem;
-  color: #888;
+  color: #6c757d;
   margin: 0;
 }
 
@@ -2404,6 +2502,14 @@ body.sponsor-bar-visible .hero {
 
 body.sponsor-bar-visible.internal main {
   padding-top: var(--sponsor-bar-height, 34px);
+}
+
+// The open mobile menu starts below the bar, so the bar doesn't cover its close button
+body.sponsor-bar-visible .navbar-mobile {
+  top: var(--sponsor-bar-height, 34px);
+  .mobile-nav-toggle {
+    top: calc(var(--sponsor-bar-height, 34px) + 15px);
+  }
 }
 
 /*--------------------------------------------------------------
