@@ -29,9 +29,6 @@ It is a Jekyll 4.4 static site with a plugin of its own. GitHub Actions deploys 
 | `.github/workflows/` | `build.yml`, the checks on every pull request, and `deploy.yml`, the GitHub Pages deploy |
 | `.github/scripts/` | The Activity data check and two test suites, with a frozen copy of the data in `fixtures/activity/`, and the front-matter check with its tests |
 | `archive/` | Retired pages, kept for reference: `exclude:` in `_config.yml` keeps them out of the build, so they aren't published |
-| `PLAN-IMPROVEMENTS.md` | A maintenance checklist from January 2026, partly out of date |
-
-`_includes/quantecon-menubar.html` is unused: nothing includes it.
 
 ## Commands
 
