@@ -24,31 +24,46 @@ layout: default
 <main id="main">
 
   <!-- ======= Metrics Bar ======= -->
+  {%- comment -%}
+    Counted at build time: the lecture series, every book on /books/, the
+    workshops dated up to the build day, and every project on /software/.
+  {%- endcomment -%}
+  {%- assign books = site.projects | where: 'type', 'book' -%}
+  {%- assign build_day = site.time | date: '%Y-%m-%d' -%}
+  {%- assign workshops_delivered = 0 -%}
+  {%- for workshop in site.workshops -%}
+    {%- assign workshop_day = workshop.date | date: '%Y-%m-%d' -%}
+    {%- if workshop_day <= build_day -%}
+      {%- assign workshops_delivered = workshops_delivered | plus: 1 -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- include software-projects.html -%}
+  {%- assign software_projects = core.size | plus: tools.size | plus: community.size | plus: companions.size %}
   <section class="qe-metrics">
     <div class="container">
       <div class="row row-cols-2 row-cols-md-4 g-4">
         <div class="col">
           <div class="metric">
-            <div class="number">8</div>
+            <div class="number">{{ site.lectures.size }}</div>
             <div class="label">Lecture Series</div>
           </div>
         </div>
         <div class="col">
           <div class="metric">
-            <div class="number">5+</div>
+            <div class="number">{{ books.size }}</div>
             <div class="label">Books &amp; Textbooks</div>
           </div>
         </div>
         <div class="col">
           <div class="metric">
-            <div class="number">30+</div>
+            <div class="number">{{ workshops_delivered }}</div>
             <div class="label">Workshops Delivered</div>
           </div>
         </div>
         <div class="col">
           <div class="metric">
-            <div class="number">2</div>
-            <div class="label">Code Libraries</div>
+            <div class="number">{{ software_projects }}</div>
+            <div class="label">Software Projects</div>
           </div>
         </div>
       </div>
