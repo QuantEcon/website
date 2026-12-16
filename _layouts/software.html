@@ -1,0 +1,90 @@
+---
+layout: default
+---
+
+{%- comment -%}
+  /software/ lists the _projects/ files in four sections, each in `order`:
+  QuantEcon's own libraries (type: code, category: quantecon), tools
+  (type: tool, category: quantecon), community libraries (type: code,
+  category: community) and companion packages (type: companion).
+{%- endcomment -%}
+{%- assign libraries = site.projects | where: 'type', 'code' -%}
+{%- assign core = libraries | where: 'category', 'quantecon' | sort: 'order' -%}
+{%- assign community = libraries | where: 'category', 'community' | sort: 'order' -%}
+{%- assign tools = site.projects | where: 'type', 'tool' | where: 'category', 'quantecon' | sort: 'order' -%}
+{%- assign companions = site.projects | where: 'type', 'companion' | sort: 'order' -%}
+
+<div class="software-page">
+  <div class="software-intro">
+    {{ content }}
+  </div>
+
+  <section class="software-section" aria-labelledby="libraries">
+    <h2 id="libraries" class="qe-section-title">QuantEcon Libraries</h2>
+    <div class="row row-cols-1 row-cols-lg-2 g-4">
+      {%- for project in core %}
+      <div class="col">
+        <div class="qe-card software-hero">
+          <div class="d-flex align-items-start">
+            <img src="/assets/img/projects/{{ project.image }}" alt="" class="software-hero-logo flex-shrink-0">
+            <div class="software-hero-body">
+              <h3>{{ project.name | escape }}</h3>
+              <div class="software-desc">{{ project.description | markdownify }}</div>
+              {%- if project.install %}
+              <pre class="software-install"><code>{{ project.install | escape }}</code></pre>
+              {%- endif %}
+              {%- if project.note %}
+              <div class="software-note">{{ project.note | markdownify }}</div>
+              {%- endif %}
+              <ul class="software-links">
+                <li><a href="{{ project.link }}">Overview</a></li>
+                {%- if project.docs %}
+                <li><a href="{{ project.docs }}" target="_blank" rel="noopener noreferrer">Documentation</a></li>
+                {%- endif %}
+                {%- if project.repo %}
+                <li><a href="{{ project.repo }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a></li>
+                {%- endif %}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section class="software-section" aria-labelledby="tools">
+    <h2 id="tools" class="qe-section-title">Tools and Publishing</h2>
+    <p class="software-lead">Tools QuantEcon builds to write, convert and publish computational lectures and books.</p>
+    <ul class="software-legend">
+      <li><span class="software-status software-status--stable">Stable</span> Used in production and ready for others to use</li>
+      <li><span class="software-status software-status--beta">Beta</span> Builds our own sites, but may still change</li>
+      <li><span class="software-status software-status--alpha">Alpha</span> Early work: expect changes</li>
+    </ul>
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+      {%- for project in tools %}
+      {% include software-card.html project=project %}
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section class="software-section" aria-labelledby="community">
+    <h2 id="community" class="qe-section-title">Community Libraries</h2>
+    <p class="software-lead">Libraries developed by members of the QuantEcon community and hosted in the QuantEcon GitHub organization.</p>
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+      {%- for project in community %}
+      {% include software-card.html project=project %}
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section class="software-section" aria-labelledby="companions">
+    <h2 id="companions" class="qe-section-title">Companion Packages</h2>
+    <p class="software-lead">Packages that go with a QuantEcon book, so readers can run its code.</p>
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+      {%- for project in companions %}
+      {% include software-card.html project=project %}
+      {%- endfor %}
+    </div>
+  </section>
+</div>

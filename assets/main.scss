@@ -8,7 +8,8 @@
 @use 'misc';
 @use 'timeline';
 @use 'about';
-@import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@200;300;400;600;700&family=Roboto:wght@400;700&display=swap');
+@use 'fonts';
+@use 'software';
 $font-brand: 'Exo 2', sans-serif;
 $font-main: 'Roboto', sans-serif;
 

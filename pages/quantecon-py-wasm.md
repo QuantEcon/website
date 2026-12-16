@@ -1,5 +1,5 @@
 ---
-title: "QuantEcon.py"
+title: "QuantEcon.py-wasm"
 permalink: /quantecon-py-wasm/
 menu_item: false
 ---

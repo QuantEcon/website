@@ -24,7 +24,7 @@ It is a Jekyll 4.4 static site with a plugin of its own. GitHub Actions deploys 
 | `_data/activity/` | Activity entries, one YAML file per UTC day and stream |
 | `_plugins/` | `activity/rows.rb` turns the Activity entries into rows, and `activity_generator.rb` exposes them to Liquid as `site.data.activity_view`. Jekyll runs both on every build |
 | `_lectures/`, `_projects/`, `_workshops/`, `_team-members/` | Collections with no pages of their own: layouts and pages list their files |
-| `assets/` | `main.scss` (the Sass entry point, which loads `sass/_*.scss` with `@use`), `js/main.js`, `img/` and `downloads/` |
+| `assets/` | `main.scss` (the Sass entry point, which loads `sass/_*.scss` with `@use`), `js/main.js`, `img/` and `downloads/`. `lib/` and `fonts/` hold third-party files, copied unchanged: see "Vendored assets" under Gotchas |
 | `feed.xml`, `sitemap.xml` | The RSS feed and the sitemap, both hand-written Liquid templates. The jekyll-feed plugin skips `/feed.xml` because this file exists, so edit the template |
 | `.github/workflows/` | `build.yml`, the checks on every pull request, and `deploy.yml`, the GitHub Pages deploy |
 | `.github/scripts/` | The Activity data check and two test suites, with a frozen copy of the data in `fixtures/activity/` |
@@ -86,7 +86,7 @@ To add something, copy the front matter of an existing file of the same kind. Th
 | An Activity entry | `_data/activity/<day>-<stream>.yml` | Written by the reporter bot: see README's "Activity data" for the file names, the schema and the append-only rule |
 | A workshop | `_workshops/YYYY-MM-DD-slug.md` | `/workshops/` lists those with `year` 2024 or later as recent, and the home page shows the newest 5 |
 | A lecture series | `_lectures/*.md` | `order` sets its place on `/lectures/` and the home page |
-| A book or code library | `_projects/*.md` | `type: book` lists it on `/books/` and the home page, in `order`. `type: code` lists it on `/code/`, which ignores `order` and shows code libraries in reverse file-name order. No page shows other types |
+| A book, library, tool or companion package | `_projects/*.md` | `type: book` lists it on `/books/` and the home page, in `order`. `/software/` (to which `/code/` redirects) has four sections, each in `order`: `type: code` with `category: quantecon` (the large QuantEcon.py and QuantEcon.jl cards), `type: tool` with `category: quantecon` and a `status` of `stable`, `beta` or `alpha`, `type: code` with `category: community`, and `type: companion`. `_layouts/software.html` lists the optional fields. No page shows other types, or a tool without `category: quantecon`, such as `jupyter-book.md` |
 | A team member | `_team-members/*.md` | `role` must match one of the section strings in `_layouts/team.html` exactly, or the member is in no section. A `translator` field (such as `"French Editor"`) lists the member under Translators too. A translator with no other role has `role: "Translator"`, which matches no section, and so appears only there. `last_name` sets the order and `tag` adds a badge |
 | A page | `pages/*.md` or `pages/*.html` | Set `permalink:`, or the page is published under `/pages/` |
 | A redirect | `redirect_from:` in the target page's front matter | As in `pages/activity.md` |
@@ -114,7 +114,8 @@ The navigation is in `_layouts/default.html`. Styles go in `assets/main.scss`, w
 - **Sydney time.** `timezone: Australia/Sydney` sets `TZ` for every build, CI included, so `site.time` and post dates are Sydney times. A `date:` with another UTC offset can move a post to another day, and so to another URL.
 - **Defaults.** Every file gets `layout: default` unless it sets a layout, so a post needs `layout: post`. A lecture or book without `order` sorts last (99).
 - **Analytics in production only.** `_layouts/default.html` adds the Google Analytics tag only when `JEKYLL_ENV=production`, as the CI build and the GitHub Pages deploy set it. Netlify deploy previews (`JEKYLL_ENV=development` in `netlify.toml`), `jekyll serve` and a plain `jekyll build` leave it out, so they don't count as visits.
-- **CDNs.** Bootstrap 5.2, Bootstrap Icons and MathJax 3 load from jsDelivr, the fonts from Google Fonts, and Plotly on the analytics dashboard. Where the network is blocked, pages render unstyled and log console errors that aren't the site's.
+- **Vendored assets.** The site serves Bootstrap 5.2.0 and Bootstrap Icons 1.11.3 from `assets/lib/`, and the Exo 2 and Roboto fonts from `assets/fonts/`, each with its licence. They are the files of the npm packages, unchanged, and nothing updates them: to upgrade one, copy the new version's files into a directory named for it and change the links in `_layouts/default.html`. `assets/sass/_fonts.scss` declares the fonts and says where its files and rules come from. It covers the Latin subsets and Roboto's symbols only, so text in another script falls back to a system font until you add its subset. Don't name a directory `vendor`: `.gitignore` ignores it at every level.
+- **CDNs.** MathJax 3 loads from jsDelivr, and Plotly on the analytics dashboard from its own CDN. Where the network is blocked, maths stays as TeX source, the dashboard's charts are missing and the console logs errors that aren't the site's.
 - **Keep `jekyll serve` local.** `jekyll serve --host 0.0.0.0` exposes the server to the network and sets `site.url` to `http://0.0.0.0:4000`. Use it only inside a container.
 
 ## Pull requests and commits
