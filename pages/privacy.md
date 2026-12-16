@@ -33,7 +33,7 @@ If you close the sponsor bar at the top of the page, your browser remembers that
 ## Other services
 
 - **Hosting.** The site is hosted on GitHub Pages. Like any web host, GitHub receives the information your browser sends with each request, such as your IP address. See the [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
-- **Fonts and scripts.** Pages load fonts from Google Fonts and scripts and styles from jsDelivr, and the analytics dashboard loads Plotly from cdn.plot.ly. Those services receive the same request information.
+- **Scripts from other servers.** The site serves its fonts, styles and page scripts from quantecon.org itself. MathJax, which displays mathematics, loads from jsDelivr, and the analytics dashboard loads Plotly from cdn.plot.ly. Those services receive the same request information.
 - **Donations and the merch store.** QuantEcon is a fiscally sponsored project of [NumFOCUS](https://numfocus.org/) and [PSL Foundation](https://psl-foundation.org/). Donations go through NumFOCUS's own website, and the merch store, which NumFOCUS manages, is on Spreadshirt. What you give there is covered by their policies, such as the [NumFOCUS privacy policy](https://numfocus.org/privacy-policy).
 - **Links to other sites.** Links to GitHub, X, LinkedIn and other sites take you to services with their own privacy policies.
 
