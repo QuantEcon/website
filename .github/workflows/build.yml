@@ -99,6 +99,12 @@ jobs:
       - name: Test Activity rows
         run: ruby .github/scripts/test-activity.rb
 
+      - name: Check front matter
+        run: ruby .github/scripts/check-front-matter.rb
+
+      - name: Test the front matter check
+        run: ruby .github/scripts/test-check-front-matter.rb
+
       - name: Build Jekyll site
         run: bundle exec jekyll build
         env:
