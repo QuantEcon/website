@@ -27,7 +27,7 @@ It is a Jekyll 4.4 static site with a plugin of its own. GitHub Actions deploys 
 | `assets/` | `main.scss` (the Sass entry point, which loads `sass/_*.scss` with `@use`), `js/main.js`, `img/` and `downloads/`. `lib/` and `fonts/` hold third-party files, copied unchanged: see "Vendored assets" under Gotchas |
 | `feed.xml`, `sitemap.xml` | The RSS feed and the sitemap, both hand-written Liquid templates. The jekyll-feed plugin skips `/feed.xml` because this file exists, so edit the template |
 | `.github/workflows/` | `build.yml`, the checks on every pull request, and `deploy.yml`, the GitHub Pages deploy |
-| `.github/scripts/` | The Activity data check and two test suites, with a frozen copy of the data in `fixtures/activity/` |
+| `.github/scripts/` | The Activity data check and two test suites, with a frozen copy of the data in `fixtures/activity/`, and the front-matter check with its tests |
 | `archive/` | Retired pages: still published, but nothing links to them |
 | `PLAN-IMPROVEMENTS.md` | A maintenance checklist from January 2026, partly out of date |
 
@@ -54,6 +54,8 @@ git fetch origin
 ruby .github/scripts/check-activity-data.rb --base "$(git merge-base HEAD origin/main)"
 ruby .github/scripts/test-check-activity-data.rb   # about 12 seconds; needs git
 ruby .github/scripts/test-activity.rb
+ruby .github/scripts/check-front-matter.rb
+ruby .github/scripts/test-check-front-matter.rb
 ```
 
 With `--base`, the data check fails on any entry your branch changes, removes or reorders, as it does in CI. Compare with the merge base, not with `origin/main`: once `main` has Activity files that your branch lacks, `--base origin/main` reports them as deleted. Without `--base`, that comparison is skipped.
@@ -70,15 +72,19 @@ If a script stops with a `LoadError` (for minitest or mutex_m, say), `GEM_HOME` 
 4. `ruby .github/scripts/check-activity-data.rb --base HEAD^1`
 5. `ruby .github/scripts/test-check-activity-data.rb`, which tests the data check and step 2's script, read from `build.yml`.
 6. `ruby .github/scripts/test-activity.rb`
-7. `JEKYLL_ENV=production bundle exec jekyll build`, which also fails on Activity data that the rows plugin can't use.
+7. `ruby .github/scripts/check-front-matter.rb`, which fails on the front-matter mistakes that Jekyll accepts in silence (see "Content").
+8. `ruby .github/scripts/test-check-front-matter.rb`
+9. `JEKYLL_ENV=production bundle exec jekyll build`, which also fails on Activity data that the rows plugin can't use.
 
-`test-check-activity-data.rb` pins this shape: the job's name, the read-only token, the checkout depth, the guard's position and condition, and the data check's step name and command. Change the workflow, that test and this section together.
+`test-check-activity-data.rb` pins this shape: the job's name, the read-only token, the checkout depth, the guard's position and condition, the data check's and the front-matter check's step names and commands, and that both run before the build. Change the workflow, that test and this section together.
 
 `deploy.yml` builds `main` the same way on every push, without the checks, and deploys it to GitHub Pages. Netlify builds each pull request's deploy preview (`netlify.toml`). Dependabot opens weekly pull requests for the gems and the actions.
 
 ## Content
 
 To add something, copy the front matter of an existing file of the same kind. The layout that lists those files shows which fields render.
+
+**The front-matter check.** Jekyll builds all the same when a file breaks one of the rules in the table below, and leaves the file off its page or publishes it at the wrong address, so `.github/scripts/check-front-matter.rb` fails CI on them: a team member's `role` that is no section, a lecture series or book without a numeric `order`, a project `type` that no page lists, a post without `layout: post`, `title`, `author`, `excerpt` or a `tag` from README's table, a post's file name without a date and slug, and a page without `permalink`. It reads the sections from `_layouts/team.html`, the project types from the `site.projects | where: 'type', …` filters in the layouts and pages, and the tags from README, so a new section, list or tag needs no change to it. Its `KNOWN` list names the files on `main` that break a rule: the check prints them on every run and doesn't fail them. Correct one and delete its line, and never add new content to the list.
 
 | To add | Create | Notes |
 |---|---|---|
