@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "QuantEcon.jl v.15.0 Released"
+title: "QuantEcon.jl v0.15.0 Released"
 author: Natasha Watkins
-excerpt: A new Python lecture studying government debt over time has been added to our dynamic programming squared section.
+excerpt: QuantEcon.jl has been updated with full compatibility for Julia 1.0.
 tag: [news]
 ---
 

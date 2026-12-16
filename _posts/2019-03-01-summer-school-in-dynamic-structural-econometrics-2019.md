@@ -7,7 +7,7 @@ tag: [workshop]
 ---
 
 **Application deadline: April 15, 2019  
-Submissions: **[http://dseschool.org](https://intouch.designbrooklyn.com/t/r-l-jtkjkjul-kthjuydthi-h/ "https://intouch.designbrooklyn.com/t/r-l-jtkjkjul-kthjuydthi-h/")
+Submissions: **http://dseschool.org
 
 **Lecturers include**: Günter J. Hitsch, Fedor Iskhakov, Michael Keane, Sanjog Misra, Robert A Miller, John Rust and Bertel Schjerning  
 
@@ -19,6 +19,6 @@ The 2019 Econometric Society DSE summer school consists of 5 days of lectures he
 
 The DSE summer school and conference takes place in conjunction with the six week Open Source Economics Laboratory Boot Camp at the University of Chicago.  
 
-Interested  students  are  invited to submit their applications via the summer school website [http://dseschool.org](https://intouch.designbrooklyn.com/t/r-l-jtkjkjul-kthjuydthi-k/ "https://intouch.designbrooklyn.com/t/r-l-jtkjkjul-kthjuydthi-k/") before April 15, 2019\. Students interested in also attending the full 6 week boot camp should submit applications to the OSM website [https://www.oselab.org](https://intouch.designbrooklyn.com/t/r-l-jtkjkjul-kthjuydthi-u/ "https://intouch.designbrooklyn.com/t/r-l-jtkjkjul-kthjuydthi-u/") before March 15, 2019.
+Interested  students  are  invited to submit their applications via the summer school website http://dseschool.org before April 15, 2019\. Students interested in also attending the full 6 week boot camp should submit applications to the OSM website [https://www.oselab.org](https://www.oselab.org) before March 15, 2019.
 
-All applicants must be a member of the Econometric Society at the time of application. To join the Society, go to the home page of the Econometric Society, [http://www.econometricsociety.org](https://intouch.designbrooklyn.com/t/r-l-jtkjkjul-kthjuydthi-o/ "https://intouch.designbrooklyn.com/t/r-l-jtkjkjul-kthjuydthi-o/").
+All applicants must be a member of the Econometric Society at the time of application. To join the Society, go to the home page of the Econometric Society, [http://www.econometricsociety.org](http://www.econometricsociety.org).

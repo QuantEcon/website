@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Workshop: Computational Methods for Macroeconomic Modeling at Bank of Portugal"
+author: QuantEcon
 excerpt: "QuantEcon delivered a four-day workshop on modern computational tools for macroeconomic modeling at the Bank of Portugal."
 tag: [workshop]
 ---
