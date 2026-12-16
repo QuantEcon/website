@@ -24,6 +24,9 @@ exclude:
   - vendor/bundle
   - PLAN-IMPROVEMENTS.md
   - AGENTS.md
+  - README.md
+  - netlify.toml
+  - archive
 
 collections:
   lectures:

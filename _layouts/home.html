@@ -124,10 +124,10 @@ layout: default
                 <div>
                   <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0 0 0.2rem 0; color: #283039;">
                     {{ book.name }}
-                    {% if book.new %}<span class="qe-badge qe-badge--new">NEW</span>{% endif %}
+                    {% assign today = site.time | date: '%Y-%m-%d' %}{% assign new_until = book.new_until | append: '' %}{% if new_until != '' and new_until > today %}<span class="qe-badge qe-badge--new">NEW</span>{% endif %}
                   </h3>
-                  {% if book.authors %}<p style="margin: 0 0 0.3rem 0; font-size: 0.8rem; color: #888;">{{ book.authors }}</p>{% endif %}
-                  <p style="margin: 0; font-size: 0.9rem; color: #666;">{{ book.description }}</p>
+                  {% if book.authors %}<p style="margin: 0 0 0.3rem 0; font-size: 0.8rem; color: #6c757d;">{{ book.authors }}</p>{% endif %}
+                  <p style="margin: 0; font-size: 0.9rem; color: #666;">{{ book.description | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
                 </div>
               </div>
             </a>
