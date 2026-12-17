@@ -1,0 +1,23 @@
+# Activity data: see "News and Activity" in README.md for the schema.
+# Written by the Activity feed for 2026-12-14.
+
+- date: 2026-12-14
+  type: lectures
+  project: Quantitative Economics with Julia
+  url: https://julia.quantecon.org/
+  summary: Added a new lecture, Differentiable Perturbations, added a high-dimensional Monte Carlo integration section to Quadrature and Interpolation, and fixed solver, plot, and markup bugs across thirteen other lectures.
+  changes:
+  - title: Resolve solver, plot, setup, and markup bugs from release audit
+    url: https://github.com/QuantEcon/lecture-julia.myst/pull/438
+  - title: Resolve coleman_policy_iter bugs, align egm_policy_iter, and remove obsolete format_myst
+    url: https://github.com/QuantEcon/lecture-julia.myst/pull/437
+  - title: Add high-dimensional Monte Carlo integration section to quadrature lecture
+    url: https://github.com/QuantEcon/lecture-julia.myst/pull/436
+  - title: Add a lecture on differentiable perturbations
+    url: https://github.com/QuantEcon/lecture-julia.myst/pull/433
+  - title: Fix duplicate COVID lecture and product awareness citation
+    url: https://github.com/QuantEcon/lecture-julia.myst/pull/431
+  - title: Enzyme syrk adjoint workaround for Kalman filter
+    url: https://github.com/QuantEcon/lecture-julia.myst/pull/423
+  - title: Clarify Enzyme activity analysis — issue is .= not copyto!
+    url: https://github.com/QuantEcon/lecture-julia.myst/pull/422
