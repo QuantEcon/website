@@ -1,0 +1,21 @@
+# Activity data: see "News and Activity" in README.md for the schema.
+# Written by the Activity feed for 2026-12-15.
+
+- date: 2026-12-15
+  type: lectures
+  project: Advanced Quantitative Economics with Python
+  url: https://python-advanced.quantecon.org/
+  summary: 'Added four new lectures on information in markets: Algebraic Equilibria with Endogenous Information, Costly Information and Informationally Efficient Markets, Noisy Rational Expectations with Many Assets, and A Single-Judge Solution to Beauty Contests.'
+  changes:
+  - title: Add four lectures on information in markets; move info_projection to lecture-python
+    url: https://github.com/QuantEcon/lecture-python-advanced.myst/pull/433
+- date: 2026-12-15
+  type: lectures
+  project: Intermediate Quantitative Economics with Python
+  url: https://python.quantecon.org/
+  summary: Added the lecture Hyperinflation and Information Projection and updated J-test p-value computation in Estimating Euler Equations by Generalized Method of Moments.
+  changes:
+  - title: Add info_projection lecture, moved from lecture-python-advanced
+    url: https://github.com/QuantEcon/lecture-python.myst/pull/1161
+  - title: '[hansen_singleton_1982] Compute J-test p-value with chi2.sf'
+    url: https://github.com/QuantEcon/lecture-python.myst/pull/1160
