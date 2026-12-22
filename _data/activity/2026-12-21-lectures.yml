@@ -1,0 +1,11 @@
+# Activity data: see "News and Activity" in README.md for the schema.
+# Written by the Activity feed for 2026-12-21.
+
+- date: 2026-12-21
+  type: lectures
+  project: Quantitative Economics with Julia
+  url: https://julia.quantecon.org/
+  summary: 'Fixed a quadrature weighting error in the Job Search III: Search with Learning lecture.'
+  changes:
+  - title: Fix double-weighted quadrature for non-uniform F in odu.md
+    url: https://github.com/QuantEcon/lecture-julia.myst/pull/443
