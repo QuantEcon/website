@@ -1,0 +1,11 @@
+# Activity data: see "News and Activity" in README.md for the schema.
+# Written by the Activity feed for 2026-12-23.
+
+- date: 2026-12-23
+  type: lectures
+  project: Quantitative Economics with Julia
+  url: https://julia.quantecon.org/
+  summary: Updated 18 lectures, including Differentiating Models of Economic Dynamics and the Job Search and Optimal Growth series, to use `NonlinearSolve.jl` and `Optimization.jl` for nonlinear solvers and optimization.
+  changes:
+  - title: Migrate nonlinear solvers and optimization to SciML NonlinearSolve.jl and Optimization.jl
+    url: https://github.com/QuantEcon/lecture-julia.myst/pull/447
