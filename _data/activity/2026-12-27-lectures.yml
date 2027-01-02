@@ -1,0 +1,17 @@
+# Activity data: see "News and Activity" in README.md for the schema.
+# Written by the Activity feed for 2026-12-27.
+
+- date: 2026-12-27
+  type: lectures
+  project: Quantitative Economics with Julia
+  url: https://julia.quantecon.org/
+  summary: 'Removed `QuantEcon.jl` and moved solvers to SciML across 58 lectures, including Discrete State Dynamic Programming and Optimal Growth I: The Stochastic Optimal Growth Model, and fixed broken links in several others.'
+  changes:
+  - title: Fix CI preview of top-level pages and small leftovers
+    url: https://github.com/QuantEcon/lecture-julia.myst/pull/453
+  - title: Fix broken links and an unclosed loop
+    url: https://github.com/QuantEcon/lecture-julia.myst/pull/451
+  - title: Remove QuantEcon.jl and move solvers to SciML
+    url: https://github.com/QuantEcon/lecture-julia.myst/pull/449
+  - title: Fix post-release production audit issues
+    url: https://github.com/QuantEcon/lecture-julia.myst/pull/448
