@@ -1,0 +1,13 @@
+# Activity data: see "News and Activity" in README.md for the schema.
+# Written by the Activity feed for 2027-01-01.
+
+- date: 2027-01-01
+  type: lectures
+  project: Intermediate Quantitative Economics with Python
+  url: https://python.quantecon.org/
+  summary: Added two new lectures, Measurement Errors and a Misspecified Business Cycle Model and Overtime, Shifts, and Aggregate Production Functions.
+  changes:
+  - title: '[business_cycle_projection] Measurement errors and a misspecified business cycle model'
+    url: https://github.com/QuantEcon/lecture-python.myst/pull/1168
+  - title: '[capacity_overtime] Overtime, shifts, and aggregate production functions'
+    url: https://github.com/QuantEcon/lecture-python.myst/pull/1167
